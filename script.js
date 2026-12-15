@@ -784,6 +784,19 @@
   document.getElementById("headerMailBtn")?.addEventListener("click", () => openModal(contactModal));
   document.getElementById("contactNowBtn")?.addEventListener("click", () => openModal(contactModal));
   document.getElementById("studioProfileBtn")?.addEventListener("click", () => openModal(profileModal));
+  document.querySelectorAll("[data-pricing-plan]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const plan = btn.getAttribute("data-pricing-plan");
+      const briefInput = document.getElementById("clientBrief");
+      if (briefInput && plan) {
+        const current = briefInput.value.trim();
+        if (!current || current.startsWith("Zainteresovan/a sam za paket:")) {
+          briefInput.value = `Zainteresovan/a sam za paket: ${plan}\n\n`;
+        }
+      }
+      openModal(contactModal);
+    });
+  });
   modalViewDesignBtn?.addEventListener("click", (e) => {
     if (modalViewDesignBtn.dataset.hasUrl !== "true") {
       e.preventDefault();
