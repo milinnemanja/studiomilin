@@ -68,6 +68,409 @@
   window.addEventListener("resize", fitAllWordmarks, { passive: true });
   window.addEventListener("orientationchange", fitAllWordmarks, { passive: true });
 
+  /* ------------------------------------------------------------------------
+     1c. Hero Luminous Purple Silk Waves (WebGL Shader + Canvas 2D Fallback)
+     ------------------------------------------------------------------------ */
+  function initHeroWaves() {
+    const canvas = document.getElementById("heroWaveCanvas");
+    const heroSection = document.getElementById("top");
+    if (!canvas || !heroSection) return;
+
+    const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
+    let isHeroVisible = true;
+    let rafId = 0;
+
+    if (isFinePointer && !prefersReducedMotion) {
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          if (rect.height <= 0) return;
+          pointer.tx = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+          pointer.ty = Math.min(1, Math.max(0, 1 - (e.clientY - rect.top) / rect.height));
+        },
+        { passive: true }
+      );
+    }
+
+    const gl =
+      canvas.getContext("webgl", {
+        alpha: false,
+        antialias: true,
+        depth: false,
+        stencil: false,
+        powerPreference: "high-performance",
+        preserveDrawingBuffer: false
+      }) ||
+      canvas.getContext("experimental-webgl", {
+        alpha: false,
+        antialias: true,
+        depth: false,
+        stencil: false
+      });
+
+    if (gl) {
+      const vertSrc = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      const fragSrc = `
+        precision highp float;
+        varying vec2 vUv;
+
+        uniform vec2 uRes;
+        uniform float uTime;
+        uniform vec2 uMouse;
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+
+        // Smooth multi-harmonic silk edge wave
+        float silkWave(float u, float t, float f1, float f2, float f3, float p1, float p2, float p3, float amp) {
+          float w = sin(u * f1 - t * 0.42 + p1) * 0.56
+                  + sin(u * f2 + t * 0.27 + p2) * 0.30
+                  + sin(u * f3 - t * 0.19 + p3) * 0.14;
+          return w * amp;
+        }
+
+        vec3 evalRibbon(
+          float u,
+          float v,
+          float spread,
+          float t,
+          float seed,
+          float baseOffset,
+          float baseWidth,
+          float amp,
+          float intensity,
+          vec3 bodyColor,
+          vec3 rimColor
+        ) {
+          float phase = seed * 6.2831853;
+          float center = baseOffset
+            + silkWave(u, t, 2.35 + seed * 0.38, 4.45 + seed * 0.65, 7.6 + seed * 0.9, phase, phase * 1.7 + 1.1, phase * 2.3 + 2.4, amp) * spread;
+
+          float halfW = (baseWidth * 0.5
+            + silkWave(u + 0.35, t * 0.85, 1.95 + seed * 0.31, 3.85 + seed * 0.52, 6.4, phase + 1.4, phase * 0.8 + 3.1, phase * 1.9, baseWidth * 0.95)) * spread;
+
+          float y1 = center - halfW;
+          float y2 = center + halfW;
+
+          float lo = min(y1, y2);
+          float hi = max(y1, y2);
+          float thick = max(hi - lo, 0.0022);
+
+          // Anti-aliased translucent silk sheet between y1 and y2
+          float aa = 0.0032;
+          float inside = smoothstep(lo - aa, lo + aa, v) * (1.0 - smoothstep(hi - aa, hi + aa, v));
+          float w = clamp((v - lo) / thick, 0.0, 1.0);
+
+          // Optical grazing profile: sheer in middle, bright toward folded edges
+          float edgeCurve = 0.15 + 0.85 * pow(abs(w * 2.0 - 1.0), 2.15);
+          // Delicate gossamer internal filaments
+          float striation = 0.82 + 0.18 * sin(w * 12.56637 + u * 2.8 - t * 0.48 + phase);
+          // Fold pinch brightening (conservation of optical density)
+          float pinch = clamp(0.058 / (thick + 0.026), 0.34, 1.95);
+          float veil = inside * edgeCurve * striation * pinch * 0.42;
+
+          // Razor-sharp luminous rim filaments + satin inner glow
+          float d1 = abs(v - y1);
+          float d2 = abs(v - y2);
+          float rimSharp = exp(-d1 * 155.0) + exp(-d2 * 155.0);
+          float rimSatin = exp(-d1 * 32.0) + exp(-d2 * 32.0);
+
+          // Soft atmospheric outer glow bleeding into pure black
+          float distOut = max(max(lo - v, v - hi), 0.0);
+          float aura = exp(-distOut * 12.0) * 0.17 + exp(-distOut * 4.5) * 0.055;
+
+          vec3 col = bodyColor * (veil + aura + rimSatin * 0.17);
+          col += rimColor * (rimSharp * 0.46 + rimSatin * 0.09);
+          return col * intensity;
+        }
+
+        void main() {
+          vec2 uv = vUv;
+          float aspect = uRes.x / max(uRes.y, 1.0);
+
+          // Subtle responsive adjustment so tall portrait screens stay well-balanced
+          float portraitMix = smoothstep(1.25, 0.65, aspect);
+
+          // Smooth pointer influence (subtle parallax drift)
+          vec2 mouseDelta = (uMouse - 0.5) * 0.045;
+
+          // Diagonal spine sweeping from lower-left up through center behind STUDIOMILIN to upper-right
+          float px = uv.x;
+          float py = uv.y;
+          float spine = mix(-0.14, 0.04, portraitMix)
+                      + px * mix(0.84, 0.64, portraitMix)
+                      + px * px * mix(0.24, 0.18, portraitMix)
+                      + mouseDelta.y * (0.4 + px * 0.6);
+
+          float slope = mix(0.84, 0.64, portraitMix) + 2.0 * px * mix(0.24, 0.18, portraitMix);
+          float invLen = inversesqrt(1.0 + slope * slope);
+
+          // Perpendicular distance to diagonal flow & coordinate along the flow
+          float v = (py - spine) * invLen;
+          float u = px * 2.15 + py * 0.65 + mouseDelta.x * 1.4;
+
+          // Gentle ribbon fanning from gathered bottom-left to flowing upper-right
+          float spread = mix(0.58, 1.28, smoothstep(0.04, 0.96, px));
+          float t = uTime;
+
+          vec3 cDeepViolet  = vec3(0.32, 0.03, 0.72);
+          vec3 cRoyalPurple = vec3(0.49, 0.06, 0.94);
+          vec3 cVividOrchid = vec3(0.68, 0.14, 1.00);
+          vec3 cRimLavender = vec3(0.86, 0.44, 1.00);
+          vec3 cRimBright   = vec3(0.95, 0.68, 1.00);
+
+          vec3 light = vec3(0.0);
+
+          // 7 overlapping translucent silk bands creating natural twisted folds & intersections
+          light += evalRibbon(u, v, spread, t * 0.95, 0.11, -0.055, 0.105, 0.072, 1.08, cRoyalPurple, cRimLavender);
+          light += evalRibbon(u, v, spread, t * 1.08, 0.27,  0.005, 0.125, 0.088, 1.15, cVividOrchid, cRimBright);
+          light += evalRibbon(u, v, spread, t * 0.82, 0.43,  0.048, 0.092, 0.068, 1.00, cRoyalPurple, cRimLavender);
+          light += evalRibbon(u, v, spread, t * 1.16, 0.59, -0.018, 0.078, 0.082, 0.92, cDeepViolet,  cRimLavender);
+          light += evalRibbon(u, v, spread, t * 0.74, 0.73,  0.082, 0.110, 0.078, 0.85, cDeepViolet,  cVividOrchid);
+          light += evalRibbon(u, v, spread, t * 1.02, 0.89, -0.090, 0.088, 0.066, 0.76, cDeepViolet,  cRoyalPurple);
+          light += evalRibbon(u, v, spread, t * 0.88, 1.17,  0.025, 0.052, 0.095, 0.78, cVividOrchid, cRimBright);
+
+          // Soft ambient velvet glow core along the diagonal stream
+          float coreAura = exp(-abs(v) * 6.2) * 0.11 + exp(-abs(v) * 2.8) * 0.035;
+          light += vec3(0.36, 0.03, 0.78) * coreAura;
+
+          // Fade gracefully out of pure black in the bottom-left & keep top-left pure black
+          float entryFade = smoothstep(0.03, 0.36, px * 0.92 + py * 0.28);
+          float topLeftDark = smoothstep(-0.34, 0.26, px - py * 0.52 + 0.12);
+          float verticalSafe = smoothstep(0.0, 0.09, py);
+          float envelope = entryFade * mix(0.25, 1.0, topLeftDark) * mix(0.55, 1.0, verticalSafe);
+
+          light *= envelope;
+
+          // Filmic highlight roll-off: overlapping folds naturally brighten toward pale lavender-white
+          float luma = dot(light, vec3(0.2126, 0.7152, 0.0722));
+          vec3 col = light / (1.0 + light * 0.48);
+          col += pow(clamp(luma * 0.62, 0.0, 1.5), 2.35) * vec3(0.34, 0.24, 0.44);
+
+          // Deep rich black floor
+          col = max(col, vec3(0.0));
+          col = pow(col, vec3(0.95));
+
+          // Subtle anti-banding dither on dark monitors
+          float dither = (hash21(gl_FragCoord.xy + fract(uTime) * 37.0) - 0.5) / 255.0;
+          col = clamp(col + dither, 0.0, 1.0);
+
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      function compileShader(type, source) {
+        const shader = gl.createShader(type);
+        if (!shader) return null;
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          gl.deleteShader(shader);
+          return null;
+        }
+        return shader;
+      }
+
+      const vShader = compileShader(gl.VERTEX_SHADER, vertSrc);
+      const fShader = compileShader(gl.FRAGMENT_SHADER, fragSrc);
+
+      if (vShader && fShader) {
+        const program = gl.createProgram();
+        gl.attachShader(program, vShader);
+        gl.attachShader(program, fShader);
+        gl.linkProgram(program);
+
+        if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
+          gl.useProgram(program);
+
+          const buffer = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+          gl.bufferData(
+            gl.ARRAY_BUFFER,
+            new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+            gl.STATIC_DRAW
+          );
+
+          const aPos = gl.getAttribLocation(program, "aPos");
+          gl.enableVertexAttribArray(aPos);
+          gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+          const uRes = gl.getUniformLocation(program, "uRes");
+          const uTime = gl.getUniformLocation(program, "uTime");
+          const uMouse = gl.getUniformLocation(program, "uMouse");
+
+          let width = 0;
+          let height = 0;
+
+          function resizeGL() {
+            const rect = heroSection.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+            width = Math.max(1, Math.round(rect.width * dpr));
+            height = Math.max(1, Math.round(rect.height * dpr));
+            if (canvas.width !== width || canvas.height !== height) {
+              canvas.width = width;
+              canvas.height = height;
+            }
+            gl.viewport(0, 0, width, height);
+            gl.uniform2f(uRes, width, height);
+          }
+
+          let startTime = performance.now();
+
+          function renderGL(now) {
+            pointer.x += (pointer.tx - pointer.x) * 0.045;
+            pointer.y += (pointer.ty - pointer.y) * 0.045;
+
+            const elapsed = prefersReducedMotion ? 4.2 : (now - startTime) * 0.001 + 4.2;
+            gl.uniform1f(uTime, elapsed);
+            gl.uniform2f(uMouse, pointer.x, pointer.y);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+            if (!prefersReducedMotion && isHeroVisible && !document.hidden) {
+              rafId = requestAnimationFrame(renderGL);
+            } else {
+              rafId = 0;
+            }
+          }
+
+          function startLoop() {
+            if (rafId) return;
+            rafId = requestAnimationFrame(renderGL);
+          }
+
+          resizeGL();
+          renderGL(performance.now());
+
+          window.addEventListener(
+            "resize",
+            () => {
+              resizeGL();
+              if (prefersReducedMotion || !rafId) {
+                renderGL(performance.now());
+              }
+            },
+            { passive: true }
+          );
+
+          if ("IntersectionObserver" in window) {
+            const heroObserver = new IntersectionObserver(
+              (entries) => {
+                isHeroVisible = entries[0]?.isIntersecting ?? true;
+                if (isHeroVisible && !prefersReducedMotion && !document.hidden) {
+                  startLoop();
+                }
+              },
+              { threshold: 0.01 }
+            );
+            heroObserver.observe(heroSection);
+          }
+
+          document.addEventListener("visibilitychange", () => {
+            if (!document.hidden && isHeroVisible && !prefersReducedMotion) {
+              startLoop();
+            }
+          });
+
+          return;
+        }
+      }
+    }
+
+    /* Fallback Canvas 2D Silk Ribbons (if WebGL is unavailable) */
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    function resize2D() {
+      const rect = heroSection.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.max(1, Math.round(rect.width * dpr));
+      canvas.height = Math.max(1, Math.round(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const ribbons2D = [
+      { offset: -28, amp: 36, width: 52, speed: 0.55, phase: 0.2, color: "rgba(136, 36, 255, 0.28)", rim: "rgba(218, 134, 255, 0.65)" },
+      { offset: 4, amp: 44, width: 64, speed: 0.68, phase: 1.5, color: "rgba(164, 52, 255, 0.24)", rim: "rgba(235, 174, 255, 0.72)" },
+      { offset: 34, amp: 32, width: 46, speed: 0.48, phase: 2.9, color: "rgba(112, 20, 232, 0.26)", rim: "rgba(196, 102, 255, 0.58)" },
+      { offset: -8, amp: 48, width: 34, speed: 0.76, phase: 4.1, color: "rgba(148, 38, 255, 0.22)", rim: "rgba(226, 152, 255, 0.62)" }
+    ];
+
+    function render2D(now) {
+      const rect = heroSection.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      const t = prefersReducedMotion ? 3.5 : now * 0.001 + 3.5;
+
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#000000";
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.globalCompositeOperation = "lighter";
+      const steps = 48;
+
+      ribbons2D.forEach((r) => {
+        const upper = [];
+        const lower = [];
+        for (let i = 0; i <= steps; i++) {
+          const p = i / steps;
+          const x = w * (0.08 + p * 0.98);
+          const spineY = h * (1.06 - 0.78 * p - 0.22 * p * p);
+          const wave = Math.sin(p * 6.2 - t * r.speed + r.phase) * r.amp + Math.sin(p * 11.4 + t * 0.35 + r.phase) * (r.amp * 0.35);
+          const half = Math.sin(p * 4.8 - t * r.speed * 0.8 + r.phase * 1.4) * r.width * (0.45 + p * 0.8);
+          upper.push([x, spineY + r.offset + wave - half]);
+          lower.push([x, spineY + r.offset + wave + half]);
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(upper[0][0], upper[0][1]);
+        for (let i = 1; i < upper.length; i++) ctx.lineTo(upper[i][0], upper[i][1]);
+        for (let i = lower.length - 1; i >= 0; i--) ctx.lineTo(lower[i][0], lower[i][1]);
+        ctx.closePath();
+        ctx.fillStyle = r.color;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(upper[0][0], upper[0][1]);
+        for (let i = 1; i < upper.length; i++) ctx.lineTo(upper[i][0], upper[i][1]);
+        ctx.strokeStyle = r.rim;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(lower[0][0], lower[0][1]);
+        for (let i = 1; i < lower.length; i++) ctx.lineTo(lower[i][0], lower[i][1]);
+        ctx.stroke();
+      });
+
+      if (!prefersReducedMotion && isHeroVisible && !document.hidden) {
+        rafId = requestAnimationFrame(render2D);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    resize2D();
+    render2D(performance.now());
+    window.addEventListener("resize", () => {
+      resize2D();
+      if (prefersReducedMotion || !rafId) render2D(performance.now());
+    }, { passive: true });
+  }
+
+  initHeroWaves();
+
   /* Footer Dynamic Year & Smooth Back-to-Top */
   const footerYearEl = document.getElementById("footerYear");
   if (footerYearEl) {
