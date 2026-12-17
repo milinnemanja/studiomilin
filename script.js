@@ -819,7 +819,7 @@
       "5. Fluidne animacije i potpuna Android i iOS kompatibilnost",
       "",
       "KONTAKT:",
-      "Email: hello@studiomilin.com",
+      "Email: nemanjamilin.dev@gmail.com",
       "Status: Dostupni za nove projekte"
     ].join("\n");
 
@@ -841,14 +841,14 @@
 
   copyEmailBtn?.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText("hello@studiomilin.com");
-      copyEmailBtn.textContent = "KOPIRANO: HELLO@STUDIOMILIN.COM";
+      await navigator.clipboard.writeText("nemanjamilin.dev@gmail.com");
+      copyEmailBtn.textContent = "KOPIRANO: NEMANJAMILIN.DEV@GMAIL.COM";
       setTimeout(() => {
         copyEmailBtn.textContent = "KOPIRAJ EMAIL";
       }, 2600);
     } catch {
       if (formStatus) {
-        formStatus.textContent = "Email: hello@studiomilin.com";
+        formStatus.textContent = "Email: nemanjamilin.dev@gmail.com";
       }
     }
   });
