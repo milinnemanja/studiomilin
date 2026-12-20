@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>CERLAMIC — Luksuzna Evropska Keramika, Porcelan i Prirodni Kamen</title>
+  <meta name="description" content="Cerlamic — Ekskluzivne evropske porcelanske i keramičke pločice, veliki formati, prirodni kamen i bazenski mozaici za savremenu arhitekturu." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ==================== STICKY TWO-TIER HEADER ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-top">
+      <div class="container header-top-inner">
+        <div class="header-left-group">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Otvori navigaciju" aria-expanded="false" aria-controls="categoryDrawer">
+            <span class="hamburger-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+
+          <a href="#top" class="brand-logo" id="brandLogo" aria-label="Cerlamic Početna">
+            <svg width="136" height="24" viewBox="0 0 176 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Architectural geometric tile mark + CERLAMIC wordmark -->
+              <rect x="1.5" y="4.5" width="9" height="9" stroke="currentColor" stroke-width="2" />
+              <rect x="13.5" y="4.5" width="9" height="9" fill="currentColor" />
+              <rect x="1.5" y="16.5" width="9" height="9" fill="currentColor" fill-opacity="0.32" />
+              <rect x="13.5" y="16.5" width="9" height="9" stroke="currentColor" stroke-width="2" />
+              <text x="33" y="22.5" fill="currentColor" font-family="Inter, sans-serif" font-weight="600" font-size="19.5" letter-spacing="3.6">CERLAMIC</text>
+            </svg>
+          </a>
+        </div>
+
+        <form class="header-search" id="searchForm" role="search">
+          <input
+            type="search"
+            id="searchInput"
+            class="header-search-input"
+            placeholder="Šta tražite?"
+            aria-label="Pretraga pločica i kamena"
+            autocomplete="off"
+          />
+          <button class="header-search-btn" type="submit" aria-label="Pretraži">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7.5" />
+              <path d="M20 20L16.65 16.65" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="header-actions">
+          <button class="icon-btn" id="openTradeHeaderBtn" type="button" aria-label="Nalog za arhitekte i partnere" title="Program za arhitekte">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4.5 20.5C5.4 16.8 8.3 14.5 12 14.5C15.7 14.5 18.6 16.8 19.5 20.5" />
+            </svg>
+          </button>
+
+          <button class="icon-btn icon-btn-heart" id="openWishlistBtn" type="button" aria-label="Lista želja" title="Sačuvani proizvodi">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20.25C12 20.25 4 15.2 4 9.5C4 6.7 6.2 4.5 8.9 4.5C10.5 4.5 11.4 5.3 12 6.2C12.6 5.3 13.5 4.5 15.1 4.5C17.8 4.5 20 6.7 20 9.5C20 15.2 12 20.25 12 20.25Z" />
+            </svg>
+            <span class="icon-badge" id="wishlistCount" hidden>0</span>
+          </button>
+
+          <button class="icon-btn" id="openCartBtn" type="button" aria-label="Korpa" title="Korpa">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 4.5H5.5L7.6 15.2C7.8 16.1 8.6 16.8 9.6 16.8H17.8C18.7 16.8 19.5 16.2 19.7 15.3L21 8.5H6.3" />
+              <circle cx="9.8" cy="20" r="1.2" fill="currentColor" />
+              <circle cx="17.6" cy="20" r="1.2" fill="currentColor" />
+            </svg>
+            <span class="icon-badge" id="cartCount" hidden>0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="header-nav" aria-label="Glavna navigacija">
+      <div class="container header-nav-inner">
+        <div class="nav-group nav-group-left">
+          <button class="nav-link has-drawer" type="button" data-drawer="tiles">
+            <span>PLOČICE</span>
+            <svg class="nav-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 4.5L6 7.5L9 4.5" />
+            </svg>
+          </button>
+          <button class="nav-link has-drawer" type="button" data-drawer="stone">
+            <span>PRIRODNI KAMEN</span>
+            <svg class="nav-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 4.5L6 7.5L9 4.5" />
+            </svg>
+          </button>
+          <button class="nav-link has-drawer" type="button" data-drawer="outdoor">
+            <span>EKSTERIJER I BAZENI</span>
+            <svg class="nav-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 4.5L6 7.5L9 4.5" />
+            </svg>
+          </button>
+          <button class="nav-link has-drawer" type="button" data-drawer="slabs">
+            <span>VELIKE PLOČE</span>
+            <svg class="nav-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 4.5L6 7.5L9 4.5" />
+            </svg>
+          </button>
+          <button class="nav-link has-drawer" type="button" data-drawer="collections">
+            <span>KOLEKCIJE</span>
+            <svg class="nav-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 4.5L6 7.5L9 4.5" />
+            </svg>
+          </button>
+          <button class="nav-link nav-link-sale" type="button" data-view-category="sale">
+            <span>AKCIJA</span>
+          </button>
+        </div>
+
+        <div class="nav-group nav-group-right">
+          <a href="#o-nama" class="nav-link" data-scroll-target="o-nama">O NAMA</a>
+          <a href="#trade-program" class="nav-link" data-scroll-target="trade-program">ARHITEKTE I PARTNERI</a>
+          <button class="nav-link" type="button" data-open-booking="showroom">POSETITE SALON</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== LEFT CATEGORY & MOBILE HAMBURGER DRAWER ==================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="category-drawer" id="categoryDrawer" aria-hidden="true" aria-label="Kategorije proizvoda">
+    <div class="drawer-header">
+      <div class="drawer-brand" id="drawerBrand" hidden>
+        <svg width="112" height="20" viewBox="0 0 176 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1.5" y="4.5" width="9" height="9" stroke="currentColor" stroke-width="2" />
+          <rect x="13.5" y="4.5" width="9" height="9" fill="currentColor" />
+          <rect x="1.5" y="16.5" width="9" height="9" fill="currentColor" fill-opacity="0.32" />
+          <rect x="13.5" y="16.5" width="9" height="9" stroke="currentColor" stroke-width="2" />
+          <text x="33" y="22.5" fill="currentColor" font-family="Inter, sans-serif" font-weight="600" font-size="19.5" letter-spacing="3.6">CERLAMIC</text>
+        </svg>
+      </div>
+      <button class="drawer-back-btn" id="drawerBackBtn" type="button" hidden>
+        &larr; Nazad
+      </button>
+      <button class="drawer-close-btn" id="drawerCloseBtn" type="button" aria-label="Zatvori meni">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawerBody">
+      <!-- Populated dynamically by main.js -->
+    </div>
+    <div class="drawer-footer">
+      <div class="drawer-mobile-shortcuts" id="drawerMobileShortcuts" hidden>
+        <button class="drawer-shortcut-btn" type="button" id="drawerWishlistShortcut">
+          <span>Lista želja</span>
+          <strong id="drawerWishlistCount">0</strong>
+        </button>
+        <button class="drawer-shortcut-btn" type="button" id="drawerCartShortcut">
+          <span>Korpa</span>
+          <strong id="drawerCartCount">0</strong>
+        </button>
+      </div>
+      <p class="drawer-help-label">Treba vam pomoć pri izboru?</p>
+      <button class="drawer-cta-link" type="button" data-open-booking="showroom">
+        ZAKAŽITE POSETU SALONU &rarr;
+      </button>
+      <button class="drawer-cta-link" type="button" data-open-booking="consultation">
+        BESPLATNA DIZAJN KONSULTACIJA &rarr;
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="top">
+    <!-- 1. Category Hero + Editorial Intro (Matches Sale / Pool Tiles / All Tiles Views) -->
+    <section class="catalog-hero-section" id="catalogSection">
+      <div class="container">
+        <nav class="breadcrumb" id="breadcrumb" aria-label="Putanja">
+          <a href="#top" data-view-category="all">Početna</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current" id="breadcrumbCurrent">Akcija</span>
+        </nav>
+
+        <div class="category-banner">
+          <div class="category-banner-media">
+            <img
+              src="images/hero-showroom.jpg"
+              alt="Cerlamic kolekcija pločica i prirodnog kamena"
+              id="categoryHeroImg"
+            />
+          </div>
+          <div class="category-banner-copy">
+            <h1 class="category-title" id="categoryTitle">AKCIJA</h1>
+            <p class="category-desc" id="categoryDesc">
+              Uštedite do 40% na odabrane evropske porcelanske i keramičke pločice u Cerlamic kolekciji. Naše ekskluzivne površine za kupatila, kuhinje, dnevne boravke i eksterijere spajaju arhitektonsku preciznost i dugotrajnu otpornost. Poručite online uz brzu dostavu širom Srbije ili posetite naš salon za besplatne uzorke i savete dizajnera.
+            </p>
+            <div class="category-quick-pills" role="tablist" aria-label="Brzi izbor kolekcija">
+              <button class="quick-pill is-active" type="button" data-view-category="sale">Akcija (-40%)</button>
+              <button class="quick-pill" type="button" data-view-category="all">Sve pločice</button>
+              <button class="quick-pill" type="button" data-view-category="pool">Pločice za bazene</button>
+              <button class="quick-pill" type="button" data-view-category="stone">Prirodni kamen</button>
+              <button class="quick-pill" type="button" data-view-category="slabs">Velike ploče</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Filter Sidebar + 3-Column Tile Grid -->
+    <section class="catalog-main-section">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <button class="mobile-filter-btn" id="mobileFilterBtn" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 6h16M7 12h10M10 18h4" stroke-linecap="round" />
+            </svg>
+            <span>FILTERI</span>
+          </button>
+
+          <div class="active-filters-bar" id="activeFiltersBar"></div>
+
+          <div class="toolbar-right">
+            <label class="sort-control" for="sortSelect">
+              <span class="sort-label">SORTIRAJ PO:</span>
+              <select id="sortSelect" class="sort-select">
+                <option value="relevant">Najrelevantnije</option>
+                <option value="bestselling">Najprodavanije</option>
+                <option value="price-asc">Cena: niža ka višoj</option>
+                <option value="price-desc">Cena: viša ka nižoj</option>
+                <option value="newest">Noviteti</option>
+              </select>
+            </label>
+            <span class="product-count" id="productCount">12 PROIZVODA</span>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- Sticky Left Filter Sidebar -->
+          <aside class="filter-sidebar" id="filterSidebar" aria-label="Filteri proizvoda">
+            <div class="filter-sidebar-header">
+              <span class="filter-heading">FILTER:</span>
+              <button class="clear-filters-btn" id="clearFiltersBtn" type="button" hidden>Poništi sve</button>
+              <button class="mobile-filter-close" id="mobileFilterClose" type="button" aria-label="Zatvori filtere">&times;</button>
+            </div>
+
+            <!-- Filter Group: Namena (Application) -->
+            <div class="filter-group is-open">
+              <button class="filter-group-toggle" type="button" aria-expanded="true">
+                <div>
+                  <span class="filter-group-title">Namena</span>
+                  <span class="filter-group-sub">Prikaži odgovarajuće</span>
+                </div>
+                <svg class="filter-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <path d="M2.5 7.5L6 4L9.5 7.5" />
+                </svg>
+              </button>
+              <div class="filter-group-body" id="filterApplication"></div>
+            </div>
+
+            <!-- Filter Group: Boja (Colour) -->
+            <div class="filter-group">
+              <button class="filter-group-toggle" type="button" aria-expanded="false">
+                <span class="filter-group-title">Boja</span>
+                <svg class="filter-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <path d="M2.5 7.5L6 4L9.5 7.5" />
+                </svg>
+              </button>
+              <div class="filter-group-body" id="filterColor"></div>
+            </div>
+
+            <!-- Filter Group: Materijal (Material) -->
+            <div class="filter-group">
+              <button class="filter-group-toggle" type="button" aria-expanded="false">
+                <span class="filter-group-title">Materijal</span>
+                <svg class="filter-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <path d="M2.5 7.5L6 4L9.5 7.5" />
+                </svg>
+              </button>
+              <div class="filter-group-body" id="filterMaterial"></div>
+            </div>
+
+            <!-- Filter Group: Izgled (Tile Look) -->
+            <div class="filter-group">
+              <button class="filter-group-toggle" type="button" aria-expanded="false">
+                <span class="filter-group-title">Izgled pločice</span>
+                <svg class="filter-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <path d="M2.5 7.5L6 4L9.5 7.5" />
+                </svg>
+              </button>
+              <div class="filter-group-body" id="filterLook"></div>
+            </div>
+          </aside>
+
+          <!-- Right 3-Column Product Grid -->
+          <div class="catalog-grid-wrap">
+            <div class="product-grid" id="productGrid">
+              <!-- Populated dynamically by main.js -->
+            </div>
+            <div class="empty-state" id="emptyState" hidden>
+              <p class="empty-state-title">Nema pronađenih pločica za izabrane filtere.</p>
+              <p class="empty-state-sub">Pokušajte da uklonite neki od filtera ili pregledajte kompletnu kolekciju.</p>
+              <button class="btn-outline" id="emptyResetBtn" type="button">PRIKAŽI SVE PLOČICE</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About Section — Heritage Facade + Architectural Philosophy -->
+    <section class="about-editorial-section" id="o-nama">
+      <div class="about-facade-banner">
+        <img src="images/about-facade.jpg" alt="Cerlamic arhitektonski izložbeni salon" loading="lazy" />
+      </div>
+
+      <div class="about-statement-band">
+        <div class="container about-statement-inner">
+          <h2 class="editorial-display-center">STVORENO KAO ARHITEKTURA, NE SAMO ZAVRŠNA OBRADA</h2>
+          <p class="editorial-lead-center">
+            Naše porcelanske površine, ploče velikog formata i prirodni kamen birani su za razmeru, performanse i dugovečnost. Svaka kolekcija potiče od renomiranih italijanskih i evropskih proizvođača kako bi donela materijalnu celovitost, preciznost i postojanu vizuelnu jasnoću u savremene enterijere i komercijalne prostore.
+          </p>
+        </div>
+      </div>
+
+      <!-- 4. Alternating 50/50 Editorial Blocks -->
+      <div class="container why-cerlamic-section">
+        <h2 class="why-cerlamic-heading">ZAŠTO ARHITEKTE, INVESTITORI I DIZAJNERI BIRAJU CERLAMIC</h2>
+
+        <!-- Row 1 -->
+        <div class="editorial-split">
+          <div class="editorial-split-media">
+            <img src="images/showroom-studio.jpg" alt="Studio materijala i kataloga keramike" loading="lazy" />
+          </div>
+          <div class="editorial-split-copy">
+            <h3 class="editorial-subhead">DIREKTNO OD VODEĆIH EVROPSKIH PROIZVOĐAČA</h3>
+            <p class="editorial-body">
+              Sarađujemo direktno sa pažljivo odabranim italijanskim i španskim fabrikama kako bismo razvili promišljen izbor materijala odabranih zbog performansi, trajnosti i vizuelne suzdržanosti — bez kompromisa tokom projektovanja i izvođenja radova.
+            </p>
+            <button class="btn-outline" type="button" data-open-booking="showroom">ZAKAŽITE TERMIN</button>
+          </div>
+        </div>
+
+        <!-- Row 2 (Trade Program) -->
+        <div class="editorial-split editorial-split-reverse" id="trade-program">
+          <div class="editorial-split-copy">
+            <h3 class="editorial-subhead">PROGRAM ZA ARHITEKTE I PROFESIONALCE</h3>
+            <p class="editorial-body">
+              Posebna ponuda za arhitekte, dizajnere enterijera i izvođače radova:
+            </p>
+            <ul class="editorial-list">
+              <li>partnerske cene i projektni rabati</li>
+              <li>besplatni uzorci, obilasci lokacije i prezentacije materijala</li>
+              <li>program lojalnosti za stalne saradnike</li>
+              <li>pozivnice za VIP prezentacije novih kolekcija</li>
+            </ul>
+            <button class="btn-outline" type="button" data-open-booking="trade">PRIDRUŽITE SE PROGRAMU</button>
+          </div>
+          <div class="editorial-split-media">
+            <img src="images/showroom-samples.jpg" alt="Izložbeni sto sa uzorcima pločica u Cerlamic salonu" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="editorial-split">
+          <div class="editorial-split-media">
+            <img src="images/hero-showroom.jpg" alt="Dizajn, isporuka i ugradnja keramike po meri" loading="lazy" />
+          </div>
+          <div class="editorial-split-copy">
+            <h3 class="editorial-subhead">DIZAJN, ISPORUKA I UGRADNJA</h3>
+            <p class="editorial-body">
+              Kroz blisku saradnju sa proverenim dizajnerima i majstorima za keramiku velikog formata, vodimo projekte od prvog izbora tekstura i tehničkih crteža do besprekorne finalne ugradnje u rezidencijalnim i hotelskim prostorima.
+            </p>
+            <button class="btn-outline" type="button" data-open-booking="consultation">ZATRAŽITE KONSULTACIJU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. What Comes With Working With Cerlamic (4 Columns) -->
+      <div class="container services-strip">
+        <p class="services-kicker">ŠTA DOBIJATE SARADNJOM SA CERLAMIC</p>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-card-img">
+              <img src="images/sustainability.jpg" alt="Besplatni uzorci keramike" loading="lazy" />
+            </div>
+            <h3 class="service-card-title">BESPLATNI UZORCI NA ADRESU</h3>
+            <p class="service-card-desc">
+              Doživite materijal u sopstvenom prostoru. Poručite uzorke kako biste proverili boju, teksturu i završnu obradu pod vašim osvetljenjem. Dostava širom zemlje.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card-img">
+              <img src="images/showroom-samples.jpg" alt="Pro program za arhitekte" loading="lazy" />
+            </div>
+            <h3 class="service-card-title">PRO PROGRAM ZA ARHITEKTE</h3>
+            <p class="service-card-desc">
+              Arhitekte, investitori i dizajneri dobijaju pristup partnerskim cenama, prioritetnoj nabavci velikih formata, besplatnim uzorcima i tehničkoj dokumentaciji.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card-img">
+              <img src="images/showroom-studio.jpg" alt="Besplatna dizajn konsultacija" loading="lazy" />
+            </div>
+            <h3 class="service-card-title">BESPLATNA DIZAJN KONSULTACIJA</h3>
+            <p class="service-card-desc">
+              Potrebna vam je sigurnost pre konačnog izbora? Nudimo stručno savetovanje pri odabiru formata, fugni i kombinacija materijala prilagođenih vašem prostoru.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card-img">
+              <img src="images/service-3d.jpg" alt="3D vizuelizacija kupatila i enterijera" loading="lazy" />
+            </div>
+            <h3 class="service-card-title">3D VIZUELIZACIJA PROSTORA</h3>
+            <p class="service-card-desc">
+              Pošaljite mere ili fotografiju prostora kako biste unapred videli kako izabrane pločice i površine izgledaju u vašem kupatilu ili kuhinji pre poručivanja.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 6. Sustainability Split Showcase -->
+      <div class="container sustainability-section" id="odrzivost">
+        <h2 class="sustainability-heading">ODRŽIVOST</h2>
+
+        <div class="sustainability-card">
+          <div class="sustainability-media">
+            <img src="images/sustainability.jpg" alt="Prirodni minerali i održiva proizvodnja keramike" loading="lazy" />
+          </div>
+          <div class="sustainability-panel">
+            <h3 class="sustainability-subhead">NAŠA POSVEĆENOST</h3>
+            <p class="sustainability-text">
+              U Cerlamic salonu, dugovečnost se posmatra kroz vrhunske performanse materijala i odgovornost prema životnoj sredini. Sarađujemo isključivo sa međunarodno priznatim proizvođačima koji prednjače u održivoj proizvodnji — kompanijama koje smanjuju emisije, recikliraju vodu i koriste prirodne sirovine.
+            </p>
+            <p class="sustainability-text">
+              Naše porcelanske ploče i prirodni kamen birani su zbog izdržljivosti, preciznosti i dugoročne estetske stabilnosti, produžavajući životni vek enterijera i smanjujući otpad.
+            </p>
+            <p class="sustainability-bold">
+              Stvoreno da traje. Dizajnirano da odoli vremenu. Odgovorno proizvedeno.
+            </p>
+            <button class="sustainability-link" type="button" data-open-booking="consultation">Saznajte više</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DARK ESPRESSO FOOTER ==================== -->
+  <footer class="site-footer" id="salon">
+    <div class="container">
+      <div class="footer-brand-row">
+        <a href="#top" class="footer-logo" aria-label="Cerlamic">
+          <svg width="128" height="22" viewBox="0 0 176 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="1.5" y="4.5" width="9" height="9" stroke="currentColor" stroke-width="2" />
+            <rect x="13.5" y="4.5" width="9" height="9" fill="currentColor" />
+            <rect x="1.5" y="16.5" width="9" height="9" fill="currentColor" fill-opacity="0.35" />
+            <rect x="13.5" y="16.5" width="9" height="9" stroke="currentColor" stroke-width="2" />
+            <text x="33" y="22.5" fill="currentColor" font-family="Inter, sans-serif" font-weight="600" font-size="19.5" letter-spacing="3.6">CERLAMIC</text>
+          </svg>
+        </a>
+        <span class="footer-tagline">Pridružite se teksturalnoj revoluciji</span>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h4>PLOČICE PO PROSTORIJI</h4>
+          <ul>
+            <li><button type="button" data-quick-filter="app:Zid kupatila">Pločice za kupatilo</button></li>
+            <li><button type="button" data-quick-filter="app:Zidne pločice">Zidne pločice</button></li>
+            <li><button type="button" data-quick-filter="app:Podne pločice">Podne pločice</button></li>
+            <li><button type="button" data-quick-filter="app:Kuhinjski zid">Kuhinjske pločice</button></li>
+            <li><button type="button" data-view-category="pool">Spoljne i bazenske pločice</button></li>
+            <li><button type="button" data-quick-filter="app:Tuš kabina">Pločice za tuš kabinu</button></li>
+            <li><button type="button" data-quick-filter="app:Komercijalni pod">Komercijalni prostori</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>PO MATERIJALU</h4>
+          <ul>
+            <li><button type="button" data-quick-filter="material:Porcelan">Porcelanske pločice</button></li>
+            <li><button type="button" data-quick-filter="material:Keramika">Keramičke pločice i mozaik</button></li>
+            <li><button type="button" data-quick-filter="material:Prirodni kamen">Pločice od prirodnog kamena</button></li>
+            <li><button type="button" data-quick-filter="material:Travertin">Travertin pločice</button></li>
+            <li><button type="button" data-quick-filter="color:Terakota">Terakota pločice</button></li>
+            <li><button type="button" data-quick-filter="material:Teraco">Teraco pločice</button></li>
+            <li><button type="button" data-view-category="slabs">Sinterovani kamen i ploče</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>PO IZGLEDU I STILU</h4>
+          <ul>
+            <li><button type="button" data-quick-filter="look:Bazenski mozaik">Mozaik pločice</button></li>
+            <li><button type="button" data-quick-filter="look:Zellige ručni rad">Zellige ručni rad</button></li>
+            <li><button type="button" data-quick-filter="look:Prirodni kamen">Izgled prirodnog kamena</button></li>
+            <li><button type="button" data-quick-filter="look:Teraco">Teraco efekat</button></li>
+            <li><button type="button" data-quick-filter="look:Mat minimal">Minimalistički mat</button></li>
+            <li><button type="button" data-quick-filter="look:Bazalt">Bazalt i antracit</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>INSPIRACIJA I POMOĆ</h4>
+          <ul>
+            <li><button type="button" data-view-category="all">Sve kolekcije pločica</button></li>
+            <li><button type="button" data-view-category="sale">Akcija — do 40% popusta</button></li>
+            <li><button type="button" data-open-booking="consultation">Besplatna dizajn konsultacija</button></li>
+            <li><button type="button" data-open-booking="showroom">Zakažite posetu salonu</button></li>
+            <li><button type="button" data-open-booking="trade">Program za arhitekte</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>CERLAMIC</h4>
+          <ul>
+            <li><a href="#o-nama">O nama</a></li>
+            <li><a href="#trade-program">Za arhitekte i investitore</a></li>
+            <li><a href="#odrzivost">Održivost i materijali</a></li>
+            <li><button type="button" data-view-category="pool">Kolekcija za bazene</button></li>
+            <li><button type="button" data-view-category="slabs">Veliki formati</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-middle">
+        <div class="footer-showroom">
+          <h3>Salon keramike — Beograd</h3>
+          <p>Bulevar umetnosti 24, Novi Beograd 11070</p>
+          <p>Pon–Pet 09:00–18:00 &middot; Sub 10:00–15:00</p>
+          <p>+381 11 408 2210</p>
+          <p>salon@cerlamic.rs</p>
+        </div>
+
+        <div class="footer-newsletter">
+          <h3>Ostanite inspirisani.</h3>
+          <p>Nove kolekcije, dizajnerska inspiracija i vesti iz Cerlamic salona.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="Vaša email adresa" aria-label="Email adresa za newsletter" required />
+            <button type="submit">Prijavi se</button>
+          </form>
+          <p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p>
+          <div class="footer-socials">
+            <a href="#top">Instagram</a>
+            <a href="#top">Pinterest</a>
+            <a href="#top">Facebook</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-colors">
+        <span class="footer-colors-label">PRETRAGA PO BOJI</span>
+        <div class="footer-color-links">
+          <button type="button" data-quick-filter="color:Zelena">Zelena</button>
+          <span>&middot;</span>
+          <button type="button" data-quick-filter="color:Bež">Bež</button>
+          <span>&middot;</span>
+          <button type="button" data-quick-filter="color:Plava">Plava</button>
+          <span>&middot;</span>
+          <button type="button" data-quick-filter="color:Terakota">Terakota</button>
+          <span>&middot;</span>
+          <button type="button" data-quick-filter="color:Crna">Crna</button>
+          <span>&middot;</span>
+          <button type="button" data-quick-filter="color:Siva">Siva</button>
+          <span>&middot;</span>
+          <button type="button" data-view-category="all">Sve boje</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <div class="payment-badges" aria-label="Načini plaćanja">
+            <span class="pay-badge">VISA</span>
+            <span class="pay-badge">Mastercard</span>
+            <span class="pay-badge">Apple Pay</span>
+            <span class="pay-badge">Google Pay</span>
+            <span class="pay-badge">DinaCard</span>
+          </div>
+          <div class="footer-legal-links">
+            <a href="#top">Politika privatnosti</a>
+            <a href="#top">Reklamacije i povrat</a>
+            <a href="#top">Uslovi korišćenja</a>
+            <a href="#top">Isporuka</a>
+          </div>
+          <p class="footer-copy">&copy; 2026 Cerlamic. Sva prava zadržana.</p>
+        </div>
+        <div class="footer-bottom-right">
+          <span>Web dizajn i razvoj: <a href="../../index.html" class="credit-link">STUDIOMILIN</a></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT QUICK-VIEW & CALCULATOR MODAL ==================== -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="modal-card modal-card-product">
+      <button class="modal-close" type="button" data-close-modal aria-label="Zatvori">&times;</button>
+      <div class="pm-grid">
+        <div class="pm-media">
+          <img src="" alt="" id="pmImage" />
+          <span class="pm-sale-tag" id="pmSaleTag" hidden>AKCIJA</span>
+        </div>
+        <div class="pm-details">
+          <p class="pm-kicker" id="pmMeta"></p>
+          <h3 class="pm-title" id="pmTitle"></h3>
+          <div class="pm-price-row">
+            <span class="pm-price" id="pmPrice"></span>
+            <span class="pm-old-price" id="pmOldPrice" hidden></span>
+            <span class="pm-unit">/ m&sup2;</span>
+          </div>
+          <p class="pm-desc" id="pmDesc"></p>
+
+          <div class="pm-block">
+            <span class="pm-label">IZABERITE NIJANSU: <strong id="pmSwatchName"></strong></span>
+            <div class="pm-swatches" id="pmSwatches"></div>
+          </div>
+
+          <div class="pm-specs" id="pmSpecs"></div>
+
+          <div class="pm-calculator">
+            <div class="pm-calc-row">
+              <label for="pmAreaInput">Potrebna površina (m&sup2;)</label>
+              <input type="number" id="pmAreaInput" min="1" max="500" step="1" value="12" />
+            </div>
+            <label class="pm-waste-check">
+              <input type="checkbox" id="pmWasteCheck" checked />
+              <span>Dodaj +10% rezerve za sečenje</span>
+            </label>
+            <div class="pm-calc-total">
+              <span>Ukupno za poručivanje (<strong id="pmTotalSqm">13.2 m&sup2;</strong>):</span>
+              <strong id="pmTotalPrice">0,00 &euro;</strong>
+            </div>
+          </div>
+
+          <div class="pm-actions">
+            <button class="btn-solid" id="pmAddCartBtn" type="button">DODAJ U KORPU</button>
+            <button class="btn-outline" id="pmOrderSampleBtn" type="button">PORUČI UZORAK (BESPLATNO)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHOWROOM / CONSULTATION / TRADE MODAL ==================== -->
+  <div class="modal-backdrop" id="bookingModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal-card modal-card-compact">
+      <button class="modal-close" type="button" data-close-modal aria-label="Zatvori">&times;</button>
+      <p class="pm-kicker" id="bookingKicker">CERLAMIC SALON</p>
+      <h3 class="pm-title" id="bookingTitle">ZAKAŽITE POSETU SALONU</h3>
+      <p class="pm-desc" id="bookingDesc">
+        Rezervišite privatan termin sa našim dizajnerima materijala u salonu na Novom Beogradu.
+      </p>
+      <form class="booking-form" id="bookingForm">
+        <div class="form-row">
+          <label for="bookingName">Ime i prezime</label>
+          <input type="text" id="bookingName" placeholder="Ana Jovanović" required />
+        </div>
+        <div class="form-row">
+          <label for="bookingEmail">Email adresa</label>
+          <input type="email" id="bookingEmail" placeholder="ana@studio.rs" required />
+        </div>
+        <div class="form-row">
+          <label for="bookingPhone">Telefon</label>
+          <input type="tel" id="bookingPhone" placeholder="+381 64 000 0000" />
+        </div>
+        <div class="form-row">
+          <label for="bookingNote">Detalji projekta</label>
+          <textarea id="bookingNote" rows="3" placeholder="Kupatilo, kuhinja, bazen ili komercijalni prostor..."></textarea>
+        </div>
+        <button class="btn-solid btn-full" type="submit">POŠALJI ZAHTEV</button>
+        <p class="booking-status" id="bookingStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART & WISHLIST DRAWER ==================== -->
+  <aside class="side-panel" id="cartDrawer" aria-hidden="true" aria-label="Korpa">
+    <div class="side-panel-header">
+      <h3 id="sidePanelTitle">KORPA</h3>
+      <button class="drawer-close-btn" id="sidePanelCloseBtn" type="button" aria-label="Zatvori">&times;</button>
+    </div>
+    <div class="side-panel-body" id="sidePanelBody"></div>
+    <div class="side-panel-footer" id="sidePanelFooter"></div>
+  </aside>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

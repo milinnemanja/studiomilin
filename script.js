@@ -706,14 +706,14 @@
       desc: "Moderan i elegantan web sajt izrađen za Apartman Lux Harmonija u Zrenjaninu. Obuhvata prezentaciju prostora po sobama, galeriju, sadržaje, kućni red, lokaciju i brze informacije za rezervaciju sa potpunom responzivnošću za mobilne uređaje.",
       tags: ["WEBSITE DESIGN", "HTML5 / CSS3", "RESPONZIVNI DIZAJN", "GALERIJA I REZERVACIJA"]
     },
-    positive: {
-      title: "POSITIVE ENERGY",
-      category: "BRENDING I WEB RAZVOJ",
-      year: "2025",
-      image: "assets/work-2.jpg",
-      url: "",
-      desc: "Digitalna prezentacija visokog kontrasta za smeli kreativni brend. Spaja upečatljivu tipografiju, prilagođenu mrežu rasporeda i besprekornu prilagođenost za Android i iOS telefone.",
-      tags: ["UI / UX DIZAJN", "PRILAGOĐEN KOD", "BREND SISTEM", "INTERAKTIVNI POKRET"]
+    cerlamic: {
+      title: "CERLAMIC",
+      category: "E-COMMERCE & KATALOG KERAMIKE",
+      year: "2026",
+      image: "assets/cerlamic.jpg",
+      url: "istaknuti-radovi/cerlamic/index.html",
+      desc: "Luksuzna web prodavnica i katalog evropske keramike, porcelana, prirodnog kamena i bazenskih pločica. Uključuje bočne mega menije po kategorijama, višeslojno filtriranje, izbor nijansi u realnom vremenu, kalkulator kvadrature (m²), listu želja, korpu i prezentaciju salona i programa za arhitekte.",
+      tags: ["HTML5 / CSS3 / JS", "E-COMMERCE KATALOG", "FILTERI I KALKULATOR M²", "RESPONZIVNI DIZAJN"]
     },
     fintrack: {
       title: "FINTRACK PRO",
@@ -819,7 +819,7 @@
       "5. Fluidne animacije i potpuna Android i iOS kompatibilnost",
       "",
       "KONTAKT:",
-      "Email: nemanjamilin.dev@gmail.com",
+      "Email: studiomilin.contact@gmail.com",
       "Status: Dostupni za nove projekte"
     ].join("\n");
 
@@ -841,25 +841,73 @@
 
   copyEmailBtn?.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText("nemanjamilin.dev@gmail.com");
-      copyEmailBtn.textContent = "KOPIRANO: NEMANJAMILIN.DEV@GMAIL.COM";
+      await navigator.clipboard.writeText("studiomilin.contact@gmail.com");
+      copyEmailBtn.textContent = "KOPIRANO: STUDIOMILIN.CONTACT@GMAIL.COM";
       setTimeout(() => {
         copyEmailBtn.textContent = "KOPIRAJ EMAIL";
       }, 2600);
     } catch {
       if (formStatus) {
-        formStatus.textContent = "Email: nemanjamilin.dev@gmail.com";
+        formStatus.textContent = "Email: studiomilin.contact@gmail.com";
       }
     }
   });
 
-  contactForm?.addEventListener("submit", (e) => {
+  const contactSubmitBtn = document.getElementById("contactSubmitBtn");
+
+  contactForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const nameInput = document.getElementById("clientName");
     const senderName = nameInput?.value.trim() || "poštovani";
+    const endpoint = contactForm.getAttribute("action") || "https://formspree.io/f/xaejpwon";
+
     if (formStatus) {
-      formStatus.textContent = `Hvala, ${senderName}! Vaša poruka je primljena — STUDIOMILIN će vam odgovoriti u roku od 24 sata.`;
+      formStatus.classList.remove("is-error");
+      formStatus.textContent = "Šaljemo vašu poruku...";
     }
-    contactForm.reset();
+    if (contactSubmitBtn) {
+      contactSubmitBtn.disabled = true;
+      contactSubmitBtn.textContent = "SLANJE...";
+    }
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        body: new FormData(contactForm),
+        headers: { Accept: "application/json" }
+      });
+
+      if (response.ok) {
+        if (formStatus) {
+          formStatus.classList.remove("is-error");
+          formStatus.textContent = `Hvala, ${senderName}! Vaša poruka je uspešno poslata — STUDIOMILIN će vam odgovoriti u roku od 24 sata.`;
+        }
+        contactForm.reset();
+      } else {
+        let errorMessage = "Došlo je do greške pri slanju. Pokušajte ponovo ili pišite direktno na studiomilin.contact@gmail.com.";
+        try {
+          const data = await response.json();
+          if (data?.errors?.length) {
+            errorMessage = data.errors.map((err) => err.message).join(", ");
+          }
+        } catch {
+          // Keep default Serbian fallback error message
+        }
+        if (formStatus) {
+          formStatus.classList.add("is-error");
+          formStatus.textContent = errorMessage;
+        }
+      }
+    } catch {
+      if (formStatus) {
+        formStatus.classList.add("is-error");
+        formStatus.textContent = "Nije moguće povezati se sa serverom. Pokušajte ponovo ili pišite na studiomilin.contact@gmail.com.";
+      }
+    } finally {
+      if (contactSubmitBtn) {
+        contactSubmitBtn.disabled = false;
+        contactSubmitBtn.textContent = "POŠALJI PORUKU";
+      }
+    }
   });
 })();
