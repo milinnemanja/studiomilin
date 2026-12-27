@@ -715,14 +715,14 @@
       desc: "Luksuzna web prodavnica i katalog evropske keramike, porcelana, prirodnog kamena i bazenskih pločica. Uključuje bočne mega menije po kategorijama, višeslojno filtriranje, izbor nijansi u realnom vremenu, kalkulator kvadrature (m²), listu želja, korpu i prezentaciju salona i programa za arhitekte.",
       tags: ["HTML5 / CSS3 / JS", "E-COMMERCE KATALOG", "FILTERI I KALKULATOR M²", "RESPONZIVNI DIZAJN"]
     },
-    fintrack: {
-      title: "FINTRACK PRO",
-      category: "SAAS INŽENJERING",
-      year: "2025",
-      image: "assets/work-3.svg",
-      url: "",
-      desc: "Finansijska analitička kontrolna tabla u realnom vremenu za brze timove. Sadrži trenutno filtriranje podataka, ergonomski tamni režim i modularnu API integraciju.",
-      tags: ["SAAS TABLA", "FRONTEND ARHITEKTURA", "API INTEGRACIJA", "PERFORMANSE"]
+    kalanhoa: {
+      title: "KALANHOA",
+      category: "E-COMMERCE & PRESS-ON NOKTI",
+      year: "2026",
+      image: "assets/kalanhoa.jpg",
+      url: "istaknuti-radovi/kalanhoa/index.html",
+      desc: "Luksuzna web prodavnica za ručno rađene press-on nokte na srpskom jeziku. Uključuje istaknute kolekcije, filtere po nijansi i obliku nokta, brzi pregled sa izborom oblika, dužine i veličine, vodič za merenje noktiju u milimetrima, Pre i Posle transformaciju, utiske kupaca i interaktivnu korpu.",
+      tags: ["HTML5 / CSS3 / JS", "BEAUTY E-COMMERCE", "VODIČ ZA VELIČINE", "RESPONZIVNI DIZAJN"]
     },
     monolith: {
       title: "MONOLITH COMMERCE",
