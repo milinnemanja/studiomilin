@@ -1267,8 +1267,24 @@ textarea:focus-visible {
 
 .drawer-action-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8px;
+}
+
+.drawer-action-row .btn-outline-mauve,
+.drawer-action-row .btn-mauve {
+  padding: 10px 10px;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+  gap: 0;
+}
+
+@media (max-width: 340px) {
+  .drawer-action-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .drawer-meta {
