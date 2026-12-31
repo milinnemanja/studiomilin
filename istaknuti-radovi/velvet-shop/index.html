@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4b2634" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>VELVET SHOP — Čista Kozmetika, Nega Lica, Šminka i Poklon Setovi</title>
+  <meta name="description" content="Velvet Shop — Čista, dermatološki testirana kozmetika za blistavu kožu: serumi, čistači, gel-kreme, šminka, nega kose i tela, SPF i poklon setovi." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ==================== TOP DUSTY-MAUVE ANNOUNCEMENT BAR ==================== -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-promo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="8" width="18" height="13" rx="1.5" />
+          <path d="M12 8V21" />
+          <path d="M3 12H21" />
+          <path d="M12 8C12 8 9.2 3.5 7 5C5 6.3 7.5 8 12 8Z" />
+          <path d="M12 8C12 8 14.8 3.5 17 5C19 6.3 16.5 8 12 8Z" />
+        </svg>
+        <span>Besplatna dostava za porudžbine preko 4.000 RSD &nbsp;|&nbsp; Koristi kod: <strong>GLOW15</strong> za 15% popusta</span>
+      </div>
+
+      <div class="top-bar-socials" aria-label="Društvene mreže">
+        <a href="#footerNewsletter" data-scroll-to="footerNewsletter" aria-label="Facebook">f</a>
+        <a href="#footerNewsletter" data-scroll-to="footerNewsletter" aria-label="Instagram">ig</a>
+        <a href="#footerNewsletter" data-scroll-to="footerNewsletter" aria-label="YouTube">yt</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY PURE WHITE HEADER ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button
+          class="hamburger-btn"
+          id="hamburgerBtn"
+          type="button"
+          aria-label="Otvori navigaciju"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span class="hamburger-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <a href="#top" class="brand" data-scroll-to="top" aria-label="Velvet Shop Početna">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="26" height="16" viewBox="0 0 36 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 2C15.2 6.8 14.8 12.2 18 19C21.2 12.2 20.8 6.8 18 2Z" fill="#7c4658" />
+              <path d="M18 19C12 16 9.5 11.2 10 5.5C13.8 7.8 16.5 12.5 18 19Z" fill="#a86e7d" />
+              <path d="M18 19C24 16 26.5 11.2 26 5.5C22.2 7.8 19.5 12.5 18 19Z" fill="#a86e7d" />
+              <path d="M18 19C10.5 19.4 5.8 16.5 3.5 12C8.2 12.4 13.4 14.8 18 19Z" fill="#cfa2ae" />
+              <path d="M18 19C25.5 19.4 30.2 16.5 32.5 12C27.8 12.4 22.6 14.8 18 19Z" fill="#cfa2ae" />
+            </svg>
+          </span>
+          <span class="brand-title">VELVET SHOP</span>
+          <span class="brand-sub">CLEAN BEAUTY</span>
+        </a>
+      </div>
+
+      <nav class="main-nav" aria-label="Glavna navigacija">
+        <a href="#top" class="is-active" data-scroll-to="top">POČETNA</a>
+        <a href="#bestseleri" data-scroll-to="bestseleri">PRODAVNICA</a>
+        <a href="#kategorije" data-scroll-to="kategorije">KOLEKCIJE</a>
+        <a href="#akcija" data-scroll-to="akcija">AKCIJA</a>
+        <a href="#prednosti" data-scroll-to="prednosti">O NAMA</a>
+        <button type="button" id="openContactLink">KONTAKT</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggleBtn" type="button" aria-label="Pretraga" title="Pretraži proizvode">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7.5" />
+            <path d="M20 20L16.65 16.65" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="openWishlistBtn" type="button" aria-label="Lista želja" title="Lista želja">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20.2C12 20.2 4.2 15 4.2 9.4C4.2 6.6 6.4 4.5 9.1 4.5C10.7 4.5 11.6 5.3 12 6.2C12.4 5.3 13.3 4.5 14.9 4.5C17.6 4.5 19.8 6.6 19.8 9.4C19.8 15 12 20.2 12 20.2Z" />
+          </svg>
+          <span class="icon-badge icon-badge-soft" id="wishlistBadge">0</span>
+        </button>
+
+        <button class="icon-btn" id="openCartBtn" type="button" aria-label="Korpa" title="Korpa">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7H18L19.2 20H4.8L6 7Z" />
+            <path d="M9 7V6C9 4.3 10.3 3 12 3C13.7 3 15 4.3 15 6V7" />
+          </svg>
+          <span class="icon-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-bar" id="searchBar" hidden>
+      <div class="container search-bar-inner">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Pretraži serum, gel-kremu, čistač, karmin, SPF, poklon set..."
+          aria-label="Pretraga kozmetike"
+          autocomplete="off"
+        />
+        <button type="button" id="searchCloseBtn" aria-label="Zatvori pretragu">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE HAMBURGER DRAWER ==================== -->
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-label="Mobilna navigacija">
+    <div class="drawer-head">
+      <span class="drawer-brand">VELVET SHOP</span>
+      <button class="drawer-close" id="mobileDrawerClose" type="button" aria-label="Zatvori meni">&times;</button>
+    </div>
+
+    <nav class="mobile-nav">
+      <a href="#top" data-scroll-to="top">Početna</a>
+      <a href="#kategorije" data-scroll-to="kategorije">Kupovina po kategoriji</a>
+      <a href="#akcija" data-scroll-to="akcija">Ograničena ponuda (-30%)</a>
+      <a href="#bestseleri" data-scroll-to="bestseleri">Najprodavaniji proizvodi</a>
+      <a href="#prednosti" data-scroll-to="prednosti">Zašto Velvet Shop</a>
+      <button type="button" id="mobileContactBtn">Kontakt i savetovanje</button>
+    </nav>
+
+    <div class="drawer-foot">
+      <div class="drawer-action-row">
+        <button class="btn-outline-mauve btn-full" type="button" id="mobileWishBtn">
+          Lista želja (<span id="mobileWishCount">0</span>)
+        </button>
+        <button class="btn-mauve btn-full" type="button" id="mobileCartBtn">
+          Korpa (<span id="mobileCartCount">0</span>)
+        </button>
+      </div>
+      <p class="drawer-meta">Kod <strong>GLOW15</strong> za 15% popusta · Besplatna dostava preko 4.000 RSD</p>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="top">
+    <!-- 1. HERO CAROUSEL BANNER -->
+    <section class="hero-section" id="heroSection" aria-label="Istaknuta kolekcija">
+      <div class="hero-media">
+        <img src="images/hero-banner.jpg" alt="Velvet Shop čista kozmetika za negu lica" id="heroImg" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <button class="hero-arrow hero-arrow-prev" id="heroPrevBtn" type="button" aria-label="Prethodni slajd">&#8249;</button>
+      <button class="hero-arrow hero-arrow-next" id="heroNextBtn" type="button" aria-label="Sledeći slajd">&#8250;</button>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-kicker" id="heroKicker">NOVO U PONUDI</span>
+          <h1 class="hero-title" id="heroTitle">
+            Blistava koža.<br />Pravo samopouzdanje.
+          </h1>
+          <p class="hero-subtitle" id="heroSubtitle">
+            Čista kozmetika koja hrani, osvežava i naglašava tvoju prirodnu lepotu svakog dana.
+          </p>
+          <button class="btn-mauve" id="heroCtaBtn" type="button" data-scroll-to="bestseleri">
+            KUPI ODMAH
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="Izbor slajda"></div>
+    </section>
+
+    <!-- 2. FLOATING WHITE TRUST BAR (Overlapping Hero Bottom) -->
+    <section class="trust-strip-wrap" id="prednosti" aria-label="Standardi kvaliteta">
+      <div class="container">
+        <div class="trust-card">
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 20C5 12.5 11.5 5 20 4C19.5 12.5 13 18.5 5 20Z" />
+                <path d="M5 20L12.5 12.5" />
+              </svg>
+            </span>
+            <div>
+              <strong>Čisti sastojci</strong>
+              <span>Bezbedno i bez toksina</span>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 3H15" />
+                <path d="M10 3V8.5L5.2 17.5C4.6 18.7 5.4 20 6.8 20H17.2C18.6 20 19.4 18.7 18.8 17.5L14 8.5V3" />
+                <path d="M7.5 14.5H16.5" />
+              </svg>
+            </span>
+            <div>
+              <strong>Klinički dokazano</strong>
+              <span>Dermatološki testirano</span>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20C12 20 5 15.2 5 9.8C5 7.2 7 5.2 9.4 5.2C10.8 5.2 11.6 6 12 6.8C12.4 6 13.2 5.2 14.6 5.2C17 5.2 19 7.2 19 9.8C19 15.2 12 20 12 20Z" />
+                <path d="M9.5 11.8L11.2 13.5L14.8 9.8" />
+              </svg>
+            </span>
+            <div>
+              <strong>Cruelty Free</strong>
+              <span>Bez testiranja na životinjama</span>
+            </div>
+          </div>
+
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M8.5 15.5C9 11.8 11.5 9.2 15.5 8.5C15 12.2 12.5 14.8 8.5 15.5Z" />
+              </svg>
+            </span>
+            <div>
+              <strong>Održiva lepota</strong>
+              <span>Dobro za tebe i planetu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SHOP BY CATEGORY — 6 CIRCULAR STUDIO PORTRAITS -->
+    <section class="category-section" id="kategorije">
+      <div class="container">
+        <div class="section-head-center">
+          <h2 class="section-heading">KUPOVINA PO KATEGORIJI</h2>
+          <span class="heading-rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="category-grid" id="categoryStrip">
+          <button class="cat-circle-card" type="button" data-cat-filter="nega-lica">
+            <span class="cat-circle-img"><img src="images/prod-cleanser.jpg" alt="Nega lica" loading="lazy" /></span>
+            <span class="cat-circle-label">NEGA LICA</span>
+          </button>
+
+          <button class="cat-circle-card" type="button" data-cat-filter="sminka">
+            <span class="cat-circle-img"><img src="images/cat-makeup.jpg" alt="Šminka" loading="lazy" /></span>
+            <span class="cat-circle-label">ŠMINKA</span>
+          </button>
+
+          <button class="cat-circle-card" type="button" data-cat-filter="nega-kose">
+            <span class="cat-circle-img"><img src="images/cat-hair-body.jpg" alt="Nega kose" loading="lazy" /></span>
+            <span class="cat-circle-label">NEGA KOSE</span>
+          </button>
+
+          <button class="cat-circle-card" type="button" data-cat-filter="nega-tela">
+            <span class="cat-circle-img"><img src="images/promo-lotion.jpg" alt="Nega tela" loading="lazy" /></span>
+            <span class="cat-circle-label">NEGA TELA</span>
+          </button>
+
+          <button class="cat-circle-card" type="button" data-cat-filter="spf">
+            <span class="cat-circle-img"><img src="images/cat-suncare.jpg" alt="Zaštita od sunca" loading="lazy" /></span>
+            <span class="cat-circle-label">ZAŠTITA OD SUNCA</span>
+          </button>
+
+          <button class="cat-circle-card" type="button" data-cat-filter="poklon-setovi">
+            <span class="cat-circle-img"><img src="images/cat-giftset.jpg" alt="Poklon setovi" loading="lazy" /></span>
+            <span class="cat-circle-label">POKLON SETOVI</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LIMITED TIME OFFER — SPLIT DUSTY-MAUVE PROMO BANNER -->
+    <section class="promo-section" id="akcija">
+      <div class="container">
+        <div class="promo-split">
+          <div class="promo-copy">
+            <span class="promo-kicker">OGRANIČENA PONUDA</span>
+            <h2 class="promo-title">Do 30% popusta<br />na bestselere</h2>
+            <p class="promo-desc">
+              Sjaj više, potroši manje.<br />Pokloni svojoj koži negu već danas!
+            </p>
+            <button class="btn-white" id="promoShopBtn" type="button">POGLEDAJ AKCIJU</button>
+          </div>
+          <div class="promo-media">
+            <img src="images/promo-lotion.jpg" alt="Velvet Shop Brightening losion za telo i krema na mermeru" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BEST SELLERS PRODUCT GRID -->
+    <section class="products-section" id="bestseleri">
+      <div class="container">
+        <div class="products-head-bar">
+          <span class="products-head-spacer" aria-hidden="true"></span>
+          <h2 class="section-heading">NAJPRODAVANIJI PROIZVODI</h2>
+          <button class="view-all-link" id="viewAllBtn" type="button">POGLEDAJ SVE</button>
+        </div>
+
+        <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter po kategoriji">
+          <button class="filter-pill is-active" type="button" data-cat-filter="all">Svi proizvodi</button>
+          <button class="filter-pill" type="button" data-cat-filter="akcija">Na akciji (-30%)</button>
+          <button class="filter-pill" type="button" data-cat-filter="nega-lica">Nega lica</button>
+          <button class="filter-pill" type="button" data-cat-filter="sminka">Šminka</button>
+          <button class="filter-pill" type="button" data-cat-filter="nega-kose">Nega kose</button>
+          <button class="filter-pill" type="button" data-cat-filter="nega-tela">Nega tela</button>
+          <button class="filter-pill" type="button" data-cat-filter="spf">Zaštita od sunca</button>
+          <button class="filter-pill" type="button" data-cat-filter="poklon-setovi">Poklon setovi</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Populated dynamically by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SOFT BLUSH 4-ICON BENEFITS STRIP -->
+    <section class="benefits-band" aria-label="Pogodnosti kupovine">
+      <div class="container benefits-grid">
+        <div class="benefit-item">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="13" height="10" rx="1" />
+              <path d="M15 9.5H19.2L22 12.8V16H15V9.5Z" />
+              <circle cx="6.5" cy="17.5" r="1.8" />
+              <circle cx="18.5" cy="17.5" r="1.8" />
+            </svg>
+          </span>
+          <div>
+            <strong>BESPLATNA DOSTAVA</strong>
+            <span>Za porudžbine preko 4.000 RSD</span>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12A9 9 0 1 0 6 5.3L3 8" />
+              <path d="M3 3V8H8" />
+            </svg>
+          </span>
+          <div>
+            <strong>LAK POVRAT</strong>
+            <span>Rok za zamenu i povrat 15 dana</span>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3L5 6V11.8C5 16.5 8 20.1 12 21.5C16 20.1 19 16.5 19 11.8V6L12 3Z" />
+              <path d="M9.2 12.2L11.2 14.2L15 10.2" />
+            </svg>
+          </span>
+          <div>
+            <strong>SIGURNO PLAĆANJE</strong>
+            <span>100% zaštićena kupovina</span>
+          </div>
+        </div>
+
+        <div class="benefit-item">
+          <span class="benefit-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 13V12A8 8 0 0 1 20 12V13" />
+              <rect x="2.5" y="13" width="3.5" height="6" rx="1.5" />
+              <rect x="18" y="13" width="3.5" height="6" rx="1.5" />
+              <path d="M19.5 19C19.5 20.5 18 21.5 15.5 21.5H13" />
+            </svg>
+          </span>
+          <div>
+            <strong>PODRŠKA 24/7</strong>
+            <span>Tu smo za savet pri izboru</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DEEP PLUM-BURGUNDY FOOTER ==================== -->
+  <footer class="site-footer" id="footerNewsletter">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand-footer" data-scroll-to="top">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg width="26" height="16" viewBox="0 0 36 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 2C15.2 6.8 14.8 12.2 18 19C21.2 12.2 20.8 6.8 18 2Z" fill="#e9b8c5" />
+              <path d="M18 19C12 16 9.5 11.2 10 5.5C13.8 7.8 16.5 12.5 18 19Z" fill="#d994a7" />
+              <path d="M18 19C24 16 26.5 11.2 26 5.5C22.2 7.8 19.5 12.5 18 19Z" fill="#d994a7" />
+              <path d="M18 19C10.5 19.4 5.8 16.5 3.5 12C8.2 12.4 13.4 14.8 18 19Z" fill="#b87386" />
+              <path d="M18 19C25.5 19.4 30.2 16.5 32.5 12C27.8 12.4 22.6 14.8 18 19Z" fill="#b87386" />
+            </svg>
+          </span>
+          <span class="brand-title">VELVET SHOP</span>
+          <span class="brand-sub">CLEAN BEAUTY</span>
+        </a>
+        <p>Pažljivo formulisana čista kozmetika za svaku kožu, svakog dana.</p>
+        <div class="footer-socials" aria-label="Društvene mreže">
+          <a href="#top" aria-label="Facebook">FB</a>
+          <a href="#top" aria-label="Instagram">IG</a>
+          <a href="#top" aria-label="YouTube">YT</a>
+          <a href="#top" aria-label="Pinterest">PI</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>BRZI LINKOVI</h4>
+        <ul>
+          <li><a href="#top" data-scroll-to="top">Početna</a></li>
+          <li><button type="button" data-cat-filter="all">Svi proizvodi</button></li>
+          <li><button type="button" data-cat-filter="nega-lica">Nega lica</button></li>
+          <li><button type="button" data-cat-filter="sminka">Šminka</button></li>
+          <li><button type="button" data-cat-filter="poklon-setovi">Poklon setovi</button></li>
+          <li><button type="button" id="footerContactBtn">Kontakt</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>PODRŠKA KUPCIMA</h4>
+        <ul>
+          <li><a href="#prednosti" data-scroll-to="prednosti">O sastojcima</a></li>
+          <li><a href="#akcija" data-scroll-to="akcija">Aktuelni popusti</a></li>
+          <li><a href="#bestseleri" data-scroll-to="bestseleri">Dostava i rokovi</a></li>
+          <li><a href="#bestseleri" data-scroll-to="bestseleri">Zamena i povrat</a></li>
+          <li><a href="mailto:zdravo@velvetshop.rs">zdravo@velvetshop.rs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>NEWSLETTER</h4>
+        <p>Prijavi se za ekskluzivne popuste, savete za negu kože i rani pristup novitetima.</p>
+        <form class="footer-nl-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Unesi email adresu" aria-label="Email adresa" required />
+          <button type="submit">PRIJAVI SE</button>
+        </form>
+        <p class="footer-nl-status" id="newsletterStatus" role="status" aria-live="polite"></p>
+        <div class="payment-pills" aria-label="Načini plaćanja">
+          <span>VISA</span>
+          <span>Mastercard</span>
+          <span>DinaCard</span>
+          <span>Pouzećem</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Velvet Shop. Sva prava zadržana.</span>
+      <span>Web dizajn i razvoj: <a href="../../index.html" class="credit-link">STUDIOMILIN</a></span>
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT QUICK-VIEW MODAL ==================== -->
+  <div class="modal-backdrop" id="quickViewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-card modal-qv">
+      <button class="drawer-close modal-close-pos" type="button" data-close-modal aria-label="Zatvori">&times;</button>
+      <div class="qv-grid">
+        <div class="qv-media">
+          <img src="" alt="" id="qvImg" />
+        </div>
+        <div class="qv-body">
+          <span class="qv-cat" id="qvCat"></span>
+          <h3 class="qv-title" id="qvTitle"></h3>
+          <div class="qv-rating" id="qvRating"></div>
+          <div class="qv-price" id="qvPrice"></div>
+          <p class="qv-desc" id="qvDesc"></p>
+          <p class="qv-ingredients" id="qvIngredients"></p>
+
+          <div class="qv-sizes-block">
+            <span class="qv-label">IZABERI PAKOVANJE / NIJANSU:</span>
+            <div class="qv-size-pills" id="qvSizes"></div>
+          </div>
+
+          <div class="qv-cta-row">
+            <button class="btn-mauve btn-full" id="qvAddCartBtn" type="button">DODAJ U KORPU</button>
+            <button class="qv-wish-btn" id="qvWishBtn" type="button" aria-label="Sačuvaj u listu želja">&#9825;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTACT MODAL ==================== -->
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="modal-card modal-contact">
+      <button class="drawer-close modal-close-pos" type="button" data-close-modal aria-label="Zatvori">&times;</button>
+      <span class="qv-cat">VELVET SHOP SAVETOVANJE</span>
+      <h3 class="qv-title" id="contactTitle">Piši našem beauty timu</h3>
+      <p class="qv-desc">Nisi sigurna koji serum ili krema odgovara tvom tipu kože? Pošalji nam poruku i odgovorićemo u najkraćem roku.</p>
+      <form class="contact-form" id="contactForm">
+        <label class="c-field">
+          <span>IME I PREZIME</span>
+          <input type="text" placeholder="Tvoje ime" required />
+        </label>
+        <label class="c-field">
+          <span>EMAIL ADRESA</span>
+          <input type="email" placeholder="tvoj@email.com" required />
+        </label>
+        <label class="c-field">
+          <span>PORUKA</span>
+          <textarea rows="4" placeholder="Opiši svoj tip kože ili postavi pitanje..." required></textarea>
+        </label>
+        <button class="btn-mauve btn-full" type="submit">POŠALJI PORUKU</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <aside class="side-drawer" id="cartDrawer" aria-hidden="true" aria-label="Korpa">
+    <div class="drawer-head">
+      <h3>KORPA (<span id="cartDrawerCount">0</span>)</h3>
+      <button class="drawer-close" id="cartCloseBtn" type="button" aria-label="Zatvori korpu">&times;</button>
+    </div>
+    <div class="drawer-scroll" id="cartBody"></div>
+    <div class="cart-promo-wrap">
+      <form class="cart-promo-form" id="cartPromoForm">
+        <input type="text" id="cartPromoInput" placeholder="Promo kod (npr. GLOW15)" aria-label="Promo kod" />
+        <button type="submit">PRIMENI</button>
+      </form>
+      <p class="cart-promo-feedback" id="cartPromoFeedback"></p>
+    </div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+
+  <!-- ==================== SLIDE-OVER WISHLIST DRAWER ==================== -->
+  <aside class="side-drawer" id="wishlistDrawer" aria-hidden="true" aria-label="Lista želja">
+    <div class="drawer-head">
+      <h3>LISTA ŽELJA (<span id="wishlistDrawerCount">0</span>)</h3>
+      <button class="drawer-close" id="wishlistCloseBtn" type="button" aria-label="Zatvori listu želja">&times;</button>
+    </div>
+    <div class="drawer-scroll" id="wishlistBody"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -724,14 +724,32 @@
       desc: "Luksuzna web prodavnica za ručno rađene press-on nokte na srpskom jeziku. Uključuje istaknute kolekcije, filtere po nijansi i obliku nokta, brzi pregled sa izborom oblika, dužine i veličine, vodič za merenje noktiju u milimetrima, Pre i Posle transformaciju, utiske kupaca i interaktivnu korpu.",
       tags: ["HTML5 / CSS3 / JS", "BEAUTY E-COMMERCE", "VODIČ ZA VELIČINE", "RESPONZIVNI DIZAJN"]
     },
-    monolith: {
-      title: "MONOLITH COMMERCE",
-      category: "E-COMMERCE PLATFORMA",
-      year: "2024",
-      image: "assets/work-4.svg",
-      url: "",
-      desc: "Minimalistička headless online prodavnica prilagođena arhitektonskim proizvodima. Ostvarila je 42% veću mobilnu konverziju kroz brzinu i vrhunsku preglednost.",
-      tags: ["HEADLESS PRODAVNICA", "STRIPE PLAĆANJE", "MOBILE FIRST", "TEHNIČKI SEO"]
+    alter: {
+      title: "ALTER",
+      category: "E-COMMERCE & STREETWEAR GARDEROBA",
+      year: "2026",
+      image: "assets/alter.jpg",
+      url: "istaknuti-radovi/alter/index.html",
+      desc: "Minimalistička online prodavnica savremene streetwear garderobe na srpskom jeziku. Sadrži interaktivnu galeriju proizvoda sa zumiranjem, izbor boja i veličina (S–XXL), vodič za mere u cm, prebacivanje valute (RSD / EUR), tabove za detalje i materijale, listu želja i korpu, prilagođenu za sve desktop, tablet, iOS i Android ekrane.",
+      tags: ["HTML5 / CSS3 / JS", "FASHION E-COMMERCE", "RSD / EUR VALUTE", "RESPONZIVNI DIZAJN"]
+    },
+    woofwear: {
+      title: "WOOF & WEAR",
+      category: "PET STORE & E-COMMERCE",
+      year: "2026",
+      image: "assets/woof-and-wear.jpg",
+      url: "istaknuti-radovi/woof-and-wear/index.html",
+      desc: "Moderna pet store online prodavnica za opremu za pse i mačke na srpskom jeziku. Sadrži kupovinu po 7 kategorija (amovi, povoci, ogrlice, krevetići, posude, igračke, transporteri), pretragu i filtriranje uživo, brzi pregled proizvoda sa izborom veličine, vodič za veličine ljubimaca (kg/cm), interaktivnu korpu i potpunu responzivnost za desktop, laptop, tablet, iOS i Android.",
+      tags: ["HTML5 / CSS3 / JS", "PET STORE E-COMMERCE", "FILTERI I KORPA", "RESPONZIVNI DIZAJN"]
+    },
+    velvetshop: {
+      title: "VELVET SHOP",
+      category: "CLEAN BEAUTY & E-COMMERCE",
+      year: "2026",
+      image: "assets/velvet-shop.jpg",
+      url: "istaknuti-radovi/velvet-shop/index.html",
+      desc: "Luksuzna online prodavnica čiste kozmetike i nege kože na srpskom jeziku. Sadrži interaktivni hero karusel, kupovinu po 6 kružnih kategorija (nega lica, šminka, nega kose, nega tela, SPF, poklon setovi), akcijski baner, pretragu uživo, brzi pregled proizvoda sa ključnim sastojcima, listu želja i korpu sa promo kodom GLOW15 (-15%), potpuno prilagođenu za sve uređaje.",
+      tags: ["HTML5 / CSS3 / JS", "BEAUTY E-COMMERCE", "PROMO KOD & KORPA", "RESPONZIVNI DIZAJN"]
     }
   };
 

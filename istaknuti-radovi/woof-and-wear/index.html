@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#124e52" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>WOOF &amp; WEAR — Pet Store | Oprema za Srećnije Ljubimce</title>
+  <meta name="description" content="Woof &amp; Wear — Premijum, moderna i izdržljiva oprema za pse i mačke: amovi, povoci, ogrlice, krevetići, posude, igračke i transporteri." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ==================== TOP DEEP-TEAL ANNOUNCEMENT BAR ==================== -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>Besplatna dostava za porudžbine preko 4.500 RSD &middot; Brza isporuka širom Srbije &middot; 100% sigurno za ljubimce</span>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button class="hamburger-btn" id="hamburgerBtn" type="button" aria-label="Otvori navigaciju" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="hamburger-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <a href="#top" class="brand" aria-label="Woof &amp; Wear Početna">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="42" height="30" viewBox="0 0 48 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Paw + Mountain silhouette -->
+              <circle cx="8" cy="11" r="2.6" fill="#e3742d" />
+              <circle cx="14" cy="7" r="2.8" fill="#e3742d" />
+              <circle cx="20.5" cy="9.5" r="2.5" fill="#e3742d" />
+              <path d="M5 29L18 14L27 23L34 16L45 29H5Z" fill="#124e52" />
+              <path d="M18 14L23 20L19 22L14 19L18 14Z" fill="#e3742d" />
+            </svg>
+          </span>
+          <span class="brand-text">WOOF &amp; WEAR</span>
+        </a>
+      </div>
+
+      <nav class="main-nav" aria-label="Glavna navigacija">
+        <a href="#top" class="is-active" data-scroll-to="top">Početna</a>
+        <a href="#proizvodi" data-scroll-to="proizvodi">Prodavnica</a>
+        <a href="#kategorije" data-scroll-to="kategorije">Kategorije</a>
+        <a href="#nasa-prica" data-scroll-to="nasa-prica">O nama</a>
+        <a href="#zasto-mi" data-scroll-to="zasto-mi">Zašto mi</a>
+        <a href="#klub" data-scroll-to="klub">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggleBtn" type="button" aria-label="Pretraga" title="Pretraga proizvoda">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7.5" />
+            <path d="M20 20L16.65 16.65" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="openSizeGuideBtn" type="button" aria-label="Vodič za veličine" title="Vodič za veličine ljubimaca">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4.5 20.5C5.4 16.8 8.3 14.5 12 14.5C15.7 14.5 18.6 16.8 19.5 20.5" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="openCartBtn" type="button" aria-label="Korpa" title="Korpa">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 4.5H5.5L7.6 15.2C7.8 16.1 8.6 16.8 9.6 16.8H17.8C18.7 16.8 19.5 16.2 19.7 15.3L21 8.5H6.3" />
+            <circle cx="9.8" cy="20" r="1.2" fill="currentColor" />
+            <circle cx="17.6" cy="20" r="1.2" fill="currentColor" />
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-wrap" id="searchWrap" hidden>
+      <div class="container search-inner">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Pretraži amove, povodce, krevetiće, posude, igračke..."
+          aria-label="Pretraga pet opreme"
+          autocomplete="off"
+        />
+        <button type="button" id="searchCloseBtn" aria-label="Zatvori pretragu">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE HAMBURGER DRAWER ==================== -->
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-label="Mobilna navigacija">
+    <div class="drawer-head">
+      <span class="brand-text">WOOF &amp; WEAR</span>
+      <button class="drawer-close" id="mobileDrawerClose" type="button" aria-label="Zatvori meni">&times;</button>
+    </div>
+    <nav class="mobile-nav">
+      <a href="#top" data-scroll-to="top">Početna</a>
+      <a href="#kategorije" data-scroll-to="kategorije">Kupuj po kategoriji</a>
+      <a href="#proizvodi" data-scroll-to="proizvodi">Istaknuti proizvodi</a>
+      <a href="#nasa-prica" data-scroll-to="nasa-prica">Naša priča</a>
+      <a href="#zasto-mi" data-scroll-to="zasto-mi">Zašto nas biraju</a>
+      <button type="button" id="mobileSizeGuideBtn">Vodič za veličine pasa</button>
+    </nav>
+    <div class="drawer-foot">
+      <button class="btn-orange btn-full" type="button" id="mobileCartShortcut">
+        Otvori korpu (<span id="mobileCartCount">0</span>)
+      </button>
+      <p class="drawer-meta">Besplatna dostava preko 4.500 RSD · Brza zamena veličine</p>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="top">
+    <!-- 1. HERO SECTION (Golden Retriever Alpine Adventure) -->
+    <section class="hero-section">
+      <div class="hero-media">
+        <img src="images/hero-dog.jpg" alt="Zlatni retriver sa Woof &amp; Wear opremom u prirodi" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-kicker">OPREMA ZA LJUBIMCE ZA</span>
+          <h1 class="hero-title">
+            Srećnije ljubimce,<br />
+            <span class="hero-title-orange">veće avanture</span>
+          </h1>
+          <p class="hero-subtitle">
+            Premijum, moderna i izdržljiva oprema za svaku šapu i svaku stazu — od gradskih šetnji do planinskih izleta.
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="btn-orange" type="button" data-scroll-to="proizvodi">
+              <span>Kupi odmah</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="hero-badges">
+            <div class="hero-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="7" cy="9" r="2.2" />
+                <circle cx="12" cy="6.5" r="2.3" />
+                <circle cx="17" cy="9" r="2.2" />
+                <path d="M12 11.5C8.8 11.5 7 14 7.5 16.5C8 18.5 10 18.5 12 18.2C14 18.5 16 18.5 16.5 16.5C17 14 15.2 11.5 12 11.5Z" />
+              </svg>
+              <span>Proveren kvalitet</span>
+            </div>
+            <div class="hero-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 19L10 7L15 15L18 11L22 19H3Z" />
+              </svg>
+              <span>Spremno za avanturu</span>
+            </div>
+            <div class="hero-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M12 20C12 20 4.5 15 4.5 9.5C4.5 6.8 6.6 4.8 9.2 4.8C10.6 4.8 11.5 5.5 12 6.4C12.5 5.5 13.4 4.8 14.8 4.8C17.4 4.8 19.5 6.8 19.5 9.5C19.5 15 12 20 12 20Z" />
+              </svg>
+              <span>Ljubimci obožavaju</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SHOP BY CATEGORY — CURVED APRICOT WAVE BAND (7 Categories) -->
+    <section class="category-wave-section" id="kategorije">
+      <div class="container">
+        <div class="section-center-head">
+          <h2 class="section-heading">
+            <span class="paw-icon" aria-hidden="true">&#128062;</span>
+            Kupuj po kategoriji
+            <span class="paw-icon" aria-hidden="true">&#128062;</span>
+          </h2>
+          <p class="section-sub">Sve što tvom ljubimcu treba za svakodnevnu udobnost i igru na otvorenom.</p>
+        </div>
+
+        <div class="category-grid" id="categoryGrid">
+          <button class="cat-card" type="button" data-cat-filter="amovi">
+            <div class="cat-card-img"><img src="images/prod-harness.jpg" alt="Amovi za pse" loading="lazy" /></div>
+            <span>Amovi &rarr;</span>
+          </button>
+          <button class="cat-card" type="button" data-cat-filter="povoci">
+            <div class="cat-card-img"><img src="images/prod-leash.jpg" alt="Povoci za pse" loading="lazy" /></div>
+            <span>Povoci &rarr;</span>
+          </button>
+          <button class="cat-card" type="button" data-cat-filter="ogrlice">
+            <div class="cat-card-img"><img src="images/prod-collar.jpg" alt="Ogrlice za ljubimce" loading="lazy" /></div>
+            <span>Ogrlice &rarr;</span>
+          </button>
+          <button class="cat-card" type="button" data-cat-filter="kreveti">
+            <div class="cat-card-img"><img src="images/prod-bed.jpg" alt="Krevetići za pse i mačke" loading="lazy" /></div>
+            <span>Krevetići &rarr;</span>
+          </button>
+          <button class="cat-card" type="button" data-cat-filter="posude">
+            <div class="cat-card-img"><img src="images/prod-bowls.jpg" alt="Posude za hranu i vodu" loading="lazy" /></div>
+            <span>Posude &rarr;</span>
+          </button>
+          <button class="cat-card" type="button" data-cat-filter="igracke">
+            <div class="cat-card-img"><img src="images/prod-toy.jpg" alt="Igračke za ljubimce" loading="lazy" /></div>
+            <span>Igračke &rarr;</span>
+          </button>
+          <button class="cat-card" type="button" data-cat-filter="transporteri">
+            <div class="cat-card-img"><img src="images/prod-carrier.jpg" alt="Transporteri za putovanja" loading="lazy" /></div>
+            <span>Transporteri &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED PRODUCTS GRID -->
+    <section class="products-section" id="proizvodi">
+      <div class="container">
+        <div class="section-center-head">
+          <div class="heading-lines">
+            <span class="line-accent" aria-hidden="true"></span>
+            <h2 class="section-heading">Istaknuti proizvodi</h2>
+            <span class="line-accent" aria-hidden="true"></span>
+          </div>
+          <p class="section-sub">Omiljeni izbor vlasnika za srećne i aktivne ljubimce.</p>
+        </div>
+
+        <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter proizvoda">
+          <button class="filter-pill is-active" type="button" data-cat-filter="all">Svi proizvodi</button>
+          <button class="filter-pill" type="button" data-cat-filter="amovi">Amovi</button>
+          <button class="filter-pill" type="button" data-cat-filter="povoci">Povoci</button>
+          <button class="filter-pill" type="button" data-cat-filter="ogrlice">Ogrlice</button>
+          <button class="filter-pill" type="button" data-cat-filter="kreveti">Krevetići</button>
+          <button class="filter-pill" type="button" data-cat-filter="posude">Posude</button>
+          <button class="filter-pill" type="button" data-cat-filter="igracke">Igračke</button>
+          <button class="filter-pill" type="button" data-cat-filter="transporteri">Transporteri</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Populated dynamically by js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OUR STORY SPLIT SECTION -->
+    <section class="story-section" id="nasa-prica">
+      <div class="container story-grid">
+        <div class="story-media">
+          <img src="images/story-owner.jpg" alt="Vlasnica sa zlatnim retriverom u prirodi" loading="lazy" />
+        </div>
+        <div class="story-copy">
+          <h2 class="section-heading">Naša priča</h2>
+          <p>
+            <strong>Woof &amp; Wear</strong> je nastao iz jednostavnog uverenja — ljubimci čine svako životno putovanje bogatijim. Kreiramo kvalitetnu, funkcionalnu i modernu opremu koja tvoje čupave saputnike čini bezbednim, udobnim i spremnim za svaku avanturu.
+          </p>
+          <p>
+            Svaki šav, kopča i materijal testirani su na kiši, blatu i dugim šetnjama, spajajući skandinavsku estetiku i dugotrajnu izdržljivost.
+          </p>
+          <button class="btn-orange" type="button" id="storySizeBtn">
+            <span>Vodič za veličine</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHY PET PARENTS CHOOSE US (4 Columns) -->
+    <section class="why-section" id="zasto-mi">
+      <div class="container">
+        <div class="section-center-head">
+          <div class="heading-lines">
+            <span class="line-accent" aria-hidden="true"></span>
+            <h2 class="section-heading">Zašto nas vlasnici biraju</h2>
+            <span class="line-accent" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-item">
+            <div class="why-icon">
+              <svg width="32" height="32" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 3L5 7V13.5C5 19.2 8.8 23.6 14 25C19.2 23.6 23 19.2 23 13.5V7L14 3Z" />
+                <polyline points="10.5 14.5 13 17 18 11.5" />
+              </svg>
+            </div>
+            <div>
+              <h3>Premijum i bezbedno</h3>
+              <p>Kvalitetni, netoksični materijali prijatni za kožu i dlaku.</p>
+            </div>
+          </article>
+
+          <article class="why-item">
+            <div class="why-icon">
+              <svg width="32" height="32" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                <path d="M3 22L11 8L17 17L20.5 12L25 22H3Z" />
+              </svg>
+            </div>
+            <div>
+              <h3>Stvoreno za avanturu</h3>
+              <p>Izdržljive kopče i vodootporne tkanine za aktivne šetnje.</p>
+            </div>
+          </article>
+
+          <article class="why-item">
+            <div class="why-icon">
+              <svg width="32" height="32" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="15" height="12" rx="1.5" />
+                <path d="M17 11H22L25.5 15V19H17V11Z" />
+                <circle cx="7.5" cy="20.5" r="2" />
+                <circle cx="21" cy="20.5" r="2" />
+              </svg>
+            </div>
+            <div>
+              <h3>Brza dostava</h3>
+              <p>Isporuka na kućnu adresu za 1–2 radna dana širom Srbije.</p>
+            </div>
+          </article>
+
+          <article class="why-item">
+            <div class="why-icon">
+              <svg width="32" height="32" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M14 23C14 23 5 17 5 10.8C5 7.7 7.4 5.5 10.3 5.5C12 5.5 13.2 6.4 14 7.5C14.8 6.4 16 5.5 17.7 5.5C20.6 5.5 23 7.7 23 10.8C23 17 14 23 14 23Z" />
+              </svg>
+            </div>
+            <div>
+              <h3>Odobreno od šapa</h3>
+              <p>Omiljeno među hiljadama pasa, mačaka i njihovih vlasnika.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. JOIN THE CLUB NEWSLETTER BAND -->
+    <section class="club-band" id="klub">
+      <div class="container club-inner">
+        <div class="club-copy">
+          <h2>Pridruži se Woof &amp; Wear klubu</h2>
+          <p>Dobij novitete, 10% popusta na prvu porudžbinu i korisne savete za negu ljubimaca.</p>
+        </div>
+        <form class="club-form" id="clubForm">
+          <input type="email" id="clubEmail" placeholder="Unesi svoju email adresu" aria-label="Email adresa" required />
+          <button class="btn-orange" type="submit">Prijavi se</button>
+        </form>
+        <p class="club-status" id="clubStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DARK PINE-TEAL FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand brand-footer">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="38" height="28" viewBox="0 0 48 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="8" cy="11" r="2.6" fill="#e3742d" />
+              <circle cx="14" cy="7" r="2.8" fill="#e3742d" />
+              <circle cx="20.5" cy="9.5" r="2.5" fill="#e3742d" />
+              <path d="M5 29L18 14L27 23L34 16L45 29H5Z" fill="#ffffff" />
+              <path d="M18 14L23 20L19 22L14 19L18 14Z" fill="#e3742d" />
+            </svg>
+          </span>
+          <span class="brand-text">WOOF &amp; WEAR</span>
+        </div>
+        <p>Premijum oprema za ljubimce za svakodnevni život i svaku zajedničku avanturu.</p>
+        <div class="footer-socials" aria-label="Društvene mreže">
+          <a href="#top" aria-label="Instagram">IG</a>
+          <a href="#top" aria-label="Facebook">FB</a>
+          <a href="#top" aria-label="TikTok">TT</a>
+          <a href="#top" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Prodavnica</h4>
+        <ul>
+          <li><button type="button" data-cat-filter="all">Svi proizvodi</button></li>
+          <li><button type="button" data-cat-filter="amovi">Amovi za pse</button></li>
+          <li><button type="button" data-cat-filter="povoci">Povoci</button></li>
+          <li><button type="button" data-cat-filter="kreveti">Krevetići</button></li>
+          <li><button type="button" data-cat-filter="posude">Posude i hranilice</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Podrška kupcima</h4>
+        <ul>
+          <li><button type="button" id="footerSizeBtn">Vodič za veličine</button></li>
+          <li><a href="#zasto-mi" data-scroll-to="zasto-mi">Dostava i rokovi</a></li>
+          <li><a href="#zasto-mi" data-scroll-to="zasto-mi">Zamena i povrat</a></li>
+          <li><a href="mailto:zdravo@woofandwear.rs">zdravo@woofandwear.rs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>O nama</h4>
+        <ul>
+          <li><a href="#nasa-prica" data-scroll-to="nasa-prica">Naša priča</a></li>
+          <li><a href="#zasto-mi" data-scroll-to="zasto-mi">Zašto Woof &amp; Wear</a></li>
+          <li><a href="#klub" data-scroll-to="klub">Woof &amp; Wear klub</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-doodle">
+        <svg width="78" height="62" viewBox="0 0 84 66" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M40 13C40 13 35.5 9.8 35.5 7C35.5 5.3 36.8 4 38.4 4C39.3 4 39.8 4.5 40 5C40.2 4.5 40.7 4 41.6 4C43.2 4 44.5 5.3 44.5 7C44.5 9.8 40 13 40 13Z" stroke="#e3742d" />
+          <!-- Friendly dog outline -->
+          <path d="M12 58V40C12 31 18 25 27 25C35 25 41 31 41 40V58" />
+          <path d="M15 29C9 31 7 38 11 43" />
+          <path d="M38 29C44 31 45 38 41 43" />
+          <circle cx="22" cy="37" r="1.3" fill="#ffffff" />
+          <circle cx="31" cy="37" r="1.3" fill="#ffffff" />
+          <path d="M25 42C26.5 43.5 27.5 43.5 29 42" />
+          <!-- Friendly cat outline -->
+          <path d="M48 58V42L51 28L58 34H66L73 28L76 42V58" />
+          <circle cx="57" cy="43" r="1.2" fill="#ffffff" />
+          <circle cx="67" cy="43" r="1.2" fill="#ffffff" />
+          <path d="M60.5 47L62 48.5L63.5 47" />
+        </svg>
+        <p class="doodle-script">Ljubimci istražuju<br />srećniji zajedno</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Woof &amp; Wear. Sva prava zadržana.</span>
+      <span>Web dizajn i razvoj: <a href="../../index.html" class="credit-link">STUDIOMILIN</a></span>
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT QUICK-VIEW MODAL ==================== -->
+  <div class="modal-backdrop" id="productModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="modal-card modal-product">
+      <button class="drawer-close modal-close-pos" type="button" data-close-modal aria-label="Zatvori">&times;</button>
+      <div class="pm-grid">
+        <div class="pm-media">
+          <img src="" alt="" id="pmImg" />
+          <span class="prod-badge" id="pmBadge"></span>
+        </div>
+        <div class="pm-body">
+          <span class="pm-cat" id="pmCat"></span>
+          <h3 class="pm-title" id="pmTitle"></h3>
+          <div class="pm-rating" id="pmRating"></div>
+          <div class="pm-price" id="pmPrice"></div>
+          <p class="pm-desc" id="pmDesc"></p>
+
+          <div class="pm-sizes-block">
+            <span class="pm-label">IZABERI VELIČINU:</span>
+            <div class="pm-size-pills" id="pmSizes"></div>
+          </div>
+
+          <button class="btn-orange btn-full" id="pmAddCartBtn" type="button">Dodaj u korpu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PET SIZE GUIDE MODAL ==================== -->
+  <div class="modal-backdrop" id="sizeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sizeTitle">
+    <div class="modal-card modal-compact">
+      <button class="drawer-close modal-close-pos" type="button" data-close-modal aria-label="Zatvori">&times;</button>
+      <h3 class="pm-title" id="sizeTitle">Vodič za veličine ljubimaca</h3>
+      <p class="pm-desc">Izmeri obim grudnog koša odmah iza prednjih šapa i uporedi sa tabelom ispod:</p>
+      <div class="size-table-wrap">
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>Veličina</th>
+              <th>Težina ljubimca</th>
+              <th>Obim grudi</th>
+              <th>Primer rase</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>XS</strong></td><td>2 – 5 kg</td><td>30 – 42 cm</td><td>Čivava, Jorkšir, Mačka</td></tr>
+            <tr><td><strong>S</strong></td><td>5 – 11 kg</td><td>42 – 54 cm</td><td>Bišon, Maltezer, Mops</td></tr>
+            <tr><td><strong>M</strong></td><td>11 – 22 kg</td><td>54 – 68 cm</td><td>Bigl, Francuski buldog, Koker</td></tr>
+            <tr><td><strong>L</strong></td><td>22 – 36 kg</td><td>68 – 84 cm</td><td>Zlatni retriver, Labrador, Haski</td></tr>
+            <tr><td><strong>XL</strong></td><td>36+ kg</td><td>84 – 102 cm</td><td>Nemački ovčar, Rotvajler</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="btn-orange btn-full" type="button" data-close-modal>Razumem, nazad u prodavnicu</button>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Korpa">
+    <div class="drawer-head">
+      <h3>KORPA (<span id="cartDrawerCount">0</span>)</h3>
+      <button class="drawer-close" id="cartCloseBtn" type="button" aria-label="Zatvori korpu">&times;</button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-foot" id="cartFoot"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

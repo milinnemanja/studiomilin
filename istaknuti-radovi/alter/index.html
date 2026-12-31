@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>ALTER — Savremena Streetwear Garderoba | Essential Oversized Duks</title>
+  <meta name="description" content="ALTER — Minimalistička garderoba od teškog 480gsm pamuka. Oversized duksevi, crewneck modeli i urbane kolekcije sa brzom dostavom širom Srbije." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <div class="announcement-spacer" aria-hidden="true"></div>
+      <div class="announcement-text">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="1" y="5" width="15" height="12" rx="1.5" />
+          <path d="M16 9H20L23 13V17H16V9Z" />
+          <circle cx="6.5" cy="18.5" r="2" />
+          <circle cx="18.5" cy="18.5" r="2" />
+        </svg>
+        <span id="freeShipText">Besplatna dostava za porudžbine preko 8.000 RSD</span>
+      </div>
+      <div class="currency-wrap">
+        <label class="sr-only" for="currencySelect">Valuta</label>
+        <select id="currencySelect" class="currency-select" aria-label="Izaberi valutu">
+          <option value="RSD" selected>RSD</option>
+          <option value="EUR">EUR</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY PURE-WHITE HEADER ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button class="hamburger-btn" id="hamburgerBtn" type="button" aria-label="Otvori navigaciju" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="hamburger-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <a href="#top" class="brand-logo" aria-label="ALTER Početna">ALTER</a>
+      </div>
+
+      <nav class="main-nav" aria-label="Glavna navigacija">
+        <a href="#top" data-scroll-to="top">POČETNA</a>
+        <button class="nav-btn" type="button" data-scroll-to="katalog">
+          <span>PRODAVNICA</span>
+          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M3 4.5L6 7.5L9 4.5" />
+          </svg>
+        </button>
+        <a href="#katalog" data-filter-nav="novo">NOVITETI</a>
+        <a href="#katalog" data-filter-nav="all">KOLEKCIJE</a>
+        <a href="#katalog" data-filter-nav="akcija">AKCIJA</a>
+        <a href="#detalji" data-scroll-to="detalji">MATERIJALI</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggleBtn" type="button" aria-label="Pretraga" title="Pretraga">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7.5" />
+            <path d="M20 20L16.65 16.65" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="openWishlistBtn" type="button" aria-label="Lista želja" title="Sačuvani komadi">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20.2C12 20.2 4 15.2 4 9.5C4 6.7 6.2 4.5 8.9 4.5C10.5 4.5 11.4 5.3 12 6.2C12.6 5.3 13.5 4.5 15.1 4.5C17.8 4.5 20 6.7 20 9.5C20 15.2 12 20.2 12 20.2Z" />
+          </svg>
+          <span class="badge-pill" id="wishlistBadge" hidden>0</span>
+        </button>
+
+        <button class="icon-btn" id="openCartBtn" type="button" aria-label="Korpa" title="Korpa">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8H18L19.2 20H4.8L6 8Z" />
+            <path d="M9 8V6C9 4.34 10.34 3 12 3C13.66 3 15 4.34 15 6V8" />
+          </svg>
+          <span class="badge-pill" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="search-bar-wrap" id="searchBarWrap" hidden>
+      <div class="container search-bar-inner">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Pretraži dukseve, crewneck modele, zip-up ili boje..."
+          aria-label="Pretraga garderobe"
+          autocomplete="off"
+        />
+        <button type="button" id="searchCloseBtn" aria-label="Zatvori pretragu">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE HAMBURGER DRAWER ==================== -->
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true" aria-label="Mobilni meni">
+    <div class="drawer-head">
+      <span class="brand-logo">ALTER</span>
+      <button class="drawer-close" id="mobileDrawerClose" type="button" aria-label="Zatvori meni">&times;</button>
+    </div>
+    <nav class="mobile-nav">
+      <a href="#top" data-scroll-to="top">Početna</a>
+      <a href="#katalog" data-filter-nav="all">Sva garderoba</a>
+      <a href="#katalog" data-filter-nav="novo">Noviteti</a>
+      <a href="#katalog" data-filter-nav="akcija">Akcija (-33%)</a>
+      <a href="#detalji" data-scroll-to="detalji">Detalji i materijali</a>
+      <button type="button" id="mobileSizeGuideBtn">Vodič za veličine (cm)</button>
+    </nav>
+    <div class="drawer-foot">
+      <div class="mobile-quick-row">
+        <button class="btn-outline-sm" type="button" id="mobileWishlistShortcut">Sačuvano (<span id="mobileWishlistCount">0</span>)</button>
+        <button class="btn-solid-sm" type="button" id="mobileCartShortcut">Korpa (<span id="mobileCartCount">0</span>)</button>
+      </div>
+      <p class="drawer-meta">Besplatna dostava preko 8.000 RSD · Zamena u roku od 30 dana</p>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="top">
+    <!-- 1. MAIN PRODUCT SHOWCASE (3-Column Reference Layout) -->
+    <section class="pdp-section" id="pdpSection">
+      <div class="container pdp-grid">
+        <!-- Left Vertical Thumbnail Strip -->
+        <div class="thumb-rail">
+          <div class="thumb-list" id="thumbList" role="tablist" aria-label="Fotografije proizvoda">
+            <!-- Populated by js/main.js -->
+          </div>
+          <button class="thumb-next-btn" id="thumbNextBtn" type="button" aria-label="Sledeća fotografija">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M6 13l6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Center Large Rounded Studio Photo -->
+        <div class="main-gallery-stage">
+          <div class="main-photo-frame" id="mainPhotoFrame">
+            <img
+              src="images/hoodie-charcoal-front.jpg"
+              alt="ALTER Essential Oversized Duks"
+              id="mainProductImg"
+            />
+            <button class="zoom-btn" id="zoomBtn" type="button" aria-label="Uvećaj fotografiju">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5M11 8v6M8 11h6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Product Information & Purchase Box -->
+        <div class="pdp-info">
+          <span class="new-badge" id="pdpBadge">Novo u ponudi</span>
+          <h1 class="pdp-title" id="pdpTitle">Essential Oversized Duks</h1>
+
+          <div class="rating-row">
+            <span class="stars" aria-label="Ocena 4.8 od 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="rating-text" id="pdpRating">4.8 (128 recenzija)</span>
+          </div>
+
+          <div class="price-row">
+            <span class="price-current" id="pdpPrice">6.990 RSD</span>
+            <span class="price-old" id="pdpOldPrice">10.490 RSD</span>
+            <span class="discount-pill" id="pdpDiscount">-33%</span>
+          </div>
+
+          <p class="pdp-desc" id="pdpDesc">
+            Premijum duks od teškog 480gsm češljanog pamuka sa oversized krojem za maksimalnu udobnost i moderan gradski stil.
+          </p>
+
+          <!-- Color Selector -->
+          <div class="option-block">
+            <div class="option-label">
+              <span>Boja:</span>
+              <strong id="selectedColorName">Antracit siva</strong>
+            </div>
+            <div class="color-swatches" id="colorSwatches"></div>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="option-block">
+            <div class="option-head-row">
+              <div class="option-label">
+                <span>Veličina:</span>
+                <strong id="selectedSizeName">M</strong>
+              </div>
+              <button class="size-guide-link" id="openSizeGuideBtn" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 7L17 3L3 17L7 21L21 7Z" />
+                  <path d="M14 6L16 8M11 9L13 11M8 12L10 14" />
+                </svg>
+                <span>Vodič za veličine</span>
+              </button>
+            </div>
+            <div class="size-grid" id="sizeGrid"></div>
+          </div>
+
+          <!-- Add to Cart + Wishlist Row -->
+          <div class="buy-row">
+            <button class="add-to-cart-btn" id="addToCartBtn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 8H18L19.2 20H4.8L6 8Z" />
+                <path d="M9 8V6C9 4.34 10.34 3 12 3C13.66 3 15 4.34 15 6V8" />
+              </svg>
+              <span>Dodaj u korpu</span>
+            </button>
+            <button class="pdp-wishlist-btn" id="pdpWishlistBtn" type="button" aria-label="Sačuvaj u listu želja">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20.2C12 20.2 4 15.2 4 9.5C4 6.7 6.2 4.5 8.9 4.5C10.5 4.5 11.4 5.3 12 6.2C12.6 5.3 13.5 4.5 15.1 4.5C17.8 4.5 20 6.7 20 9.5C20 15.2 12 20.2 12 20.2Z" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- 3-Column Mini Trust Strip -->
+          <div class="pdp-trust-row">
+            <div class="pdp-trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="1" y="5" width="15" height="12" rx="1.5" />
+                <path d="M16 9H20L23 13V17H16V9Z" />
+                <circle cx="6.5" cy="18.5" r="2" />
+                <circle cx="18.5" cy="18.5" r="2" />
+              </svg>
+              <div>
+                <strong>Besplatna dostava</strong>
+                <span id="trustShipSub">Preko 8.000 RSD</span>
+              </div>
+            </div>
+
+            <div class="pdp-trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <div>
+                <strong>Laka zamena</strong>
+                <span>Rok 30 dana</span>
+              </div>
+            </div>
+
+            <div class="pdp-trust-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+              </svg>
+              <div>
+                <strong>Sigurno plaćanje</strong>
+                <span>Pouzećem / karticom</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PRODUCT DETAILS TABS + MACRO FABRIC CLOSE-UP (Exact 2-Col Split) -->
+    <section class="details-section" id="detalji">
+      <div class="container details-grid">
+        <div class="details-left">
+          <div class="detail-tabs" id="detailTabs" role="tablist" aria-label="Informacije o proizvodu">
+            <button class="detail-tab is-active" type="button" data-tab="detalji" role="tab" aria-selected="true">Detalji</button>
+            <button class="detail-tab" type="button" data-tab="materijali" role="tab" aria-selected="false">Materijali</button>
+            <button class="detail-tab" type="button" data-tab="velicina" role="tab" aria-selected="false">Veličina i kroj</button>
+            <button class="detail-tab" type="button" data-tab="dostava" role="tab" aria-selected="false">Dostava i povrat</button>
+          </div>
+
+          <div class="detail-panel" id="detailPanel">
+            <!-- Populated dynamically by js/main.js -->
+          </div>
+        </div>
+
+        <div class="details-media">
+          <img src="images/hoodie-fabric-macro.jpg" alt="Krupni kadar teškog 480gsm pamučnog materijala ALTER" loading="lazy" />
+          <div class="fabric-watermark" aria-hidden="true">
+            <span>ALTER</span>
+            <small>ESSENTIALS COLLECTION</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. YOU MAY ALSO LIKE / INTERACTIVE STOREFRONT CATALOG -->
+    <section class="related-section" id="katalog">
+      <div class="container">
+        <div class="related-header">
+          <h2 class="related-title" id="catalogHeading">Možda će ti se dopasti</h2>
+          <div class="related-controls">
+            <div class="catalog-pills" id="catalogPills">
+              <button class="cat-pill is-active" type="button" data-cat-filter="all">Sve</button>
+              <button class="cat-pill" type="button" data-cat-filter="novo">Noviteti</button>
+              <button class="cat-pill" type="button" data-cat-filter="akcija">Akcija</button>
+            </div>
+            <button class="view-all-link" id="viewAllBtn" type="button">Prikaži sve &rarr;</button>
+          </div>
+        </div>
+
+        <div class="related-grid" id="relatedGrid">
+          <!-- Populated dynamically by js/main.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CLEAN MINIMALIST FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-logo">ALTER</span>
+        <p>Savremena garderoba čistog kroja od teškog češljanog pamuka. Dizajnirano za svakodnevno nošenje bez kompromisa.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>PRODAVNICA</h4>
+        <ul>
+          <li><button type="button" data-filter-nav="all">Sva garderoba</button></li>
+          <li><button type="button" data-filter-nav="novo">Noviteti</button></li>
+          <li><button type="button" data-filter-nav="akcija">Akcija</button></li>
+          <li><button type="button" id="footerSizeGuideBtn">Vodič za veličine</button></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>POMOĆ</h4>
+        <ul>
+          <li><button type="button" data-open-tab="dostava">Dostava (1–2 dana)</button></li>
+          <li><button type="button" data-open-tab="dostava">Zamena i povrat (30 dana)</button></li>
+          <li><button type="button" data-open-tab="materijali">Održavanje pamuka</button></li>
+          <li><a href="mailto:podrska@alterwear.rs">podrska@alterwear.rs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>PRIJAVI SE ZA NOVE DROPOVE</h4>
+        <p>Ostvari 10% popusta na prvu porudžbinu i rani pristup limitiranim serijama.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Tvoja email adresa" aria-label="Email adresa" required />
+          <button type="submit">Prijavi se</button>
+        </form>
+        <p class="newsletter-status" id="newsletterStatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 ALTER Wear. Sva prava zadržana.</span>
+      <span>Web dizajn i razvoj: <a href="../../index.html" class="credit-link">STUDIOMILIN</a></span>
+    </div>
+  </footer>
+
+  <!-- ==================== SIZE GUIDE MODAL (CM) ==================== -->
+  <div class="modal-backdrop" id="sizeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sizeModalTitle">
+    <div class="modal-card">
+      <button class="drawer-close modal-close-pos" type="button" data-close-modal aria-label="Zatvori">&times;</button>
+      <h3 class="modal-title" id="sizeModalTitle">Vodič za veličine (Oversized kroj)</h3>
+      <p class="modal-desc">
+        Svi ALTER modeli imaju blago širi oversized kroj. Za standardan opušten izgled izaberi svoju uobičajenu veličinu; za uži fit uzmi broj manji.
+      </p>
+      <div class="size-table-wrap">
+        <table class="size-table">
+          <thead>
+            <tr>
+              <th>Veličina</th>
+              <th>Grudi (cm)</th>
+              <th>Dužina (cm)</th>
+              <th>Ramena (cm)</th>
+              <th>Rukav (cm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>S</strong></td><td>60</td><td>68</td><td>56</td><td>61</td></tr>
+            <tr><td><strong>M</strong></td><td>63</td><td>71</td><td>58</td><td>62</td></tr>
+            <tr><td><strong>L</strong></td><td>66</td><td>74</td><td>60</td><td>64</td></tr>
+            <tr><td><strong>XL</strong></td><td>69</td><td>76</td><td>62</td><td>65</td></tr>
+            <tr><td><strong>XXL</strong></td><td>72</td><td>78</td><td>64</td><td>66</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="add-to-cart-btn" type="button" data-close-modal>Zatvori tabelu</button>
+    </div>
+  </div>
+
+  <!-- ==================== IMAGE ZOOM LIGHTBOX ==================== -->
+  <div class="modal-backdrop lightbox-backdrop" id="lightboxModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Uvećana fotografija">
+    <button class="lightbox-close" type="button" data-close-modal aria-label="Zatvori uvećani prikaz">&times;</button>
+    <img src="" alt="Uvećan prikaz proizvoda" id="lightboxImg" class="lightbox-img" />
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART / WISHLIST DRAWER ==================== -->
+  <aside class="side-drawer" id="sideDrawer" aria-hidden="true" aria-label="Korpa">
+    <div class="drawer-head">
+      <h3 id="sideDrawerTitle">KORPA (0)</h3>
+      <button class="drawer-close" id="sideDrawerClose" type="button" aria-label="Zatvori">&times;</button>
+    </div>
+    <div class="side-drawer-body" id="sideDrawerBody"></div>
+    <div class="side-drawer-foot" id="sideDrawerFoot"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
